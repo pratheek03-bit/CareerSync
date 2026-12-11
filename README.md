@@ -1,15 +1,6 @@
-<img width="10060" height="7268" alt="pratheek03-bit-careersync-diagram" src="https://github.com/user-attachments/assets/6cba66de-9707-4df6-9d88-b8a872aafd45" /># CareerSync
+CareerSync
+ A direct student-to-engineering-team network: AI-powered courses and career roadmaps, one-click internship applications, employer hiring hubs, and platform administration, all in one role-based web app.
 
-> A direct student-to-engineering-team network: AI-powered courses and career roadmaps, one-click internship applications, employer hiring hubs, and platform administration, all in one role-based web app.
-
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-Auth%20%7C%20Postgres%20%7C%20Edge-3ECF8E?logo=supabase&logoColor=white)
-![Gemini](https://img.shields.io/badge/Google-Gemini-4285F4?logo=google&logoColor=white)
-
----
 
 ## Table of Contents
 
