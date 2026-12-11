@@ -1,0 +1,688 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerSync — Authentication &amp; Onboarding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="203fd8eb69423e2e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian': '#09090B',
+        'on-obsidian': '#F3EFF5',
+        'bento-card': '#141418',
+        'on-bento-card': '#F3EFF5',
+        'bento-elevated': '#1B1B1F',
+        'on-bento-elevated': '#E4E1E7',
+        'bento-border': '#27272A',
+        'electric-lime': '#D4FF00',
+        'on-electric-lime': '#09090B',
+        'lime-tint': '#171E00',
+        'on-lime-tint': '#DDFF5C',
+        'hyper-violet': '#8B5CF6',
+        'on-hyper-violet': '#09090B',
+        'violet-container': '#3C0091',
+        'on-violet-container': '#E9DDFF',
+        'violet-tint': '#23005C',
+        'on-violet-tint': '#D0BCFF',
+        'emerald-state': '#10B981',
+        'on-emerald-state': '#09090B',
+        'emerald-tint': '#002113',
+        'on-emerald-tint': '#4EDEA3',
+        'crimson-state': '#EF4444',
+        'on-crimson-state': '#09090B',
+        'crimson-tint': '#410004',
+        'on-crimson-tint': '#FFB3AD',
+        'text-muted': '#ACAAB0',
+        'text-subtle': '#929095',
+        'outline-strong': '#47464B',
+        'light-surface': '#F7F8FA',
+        'light-on-surface': '#18181B',
+        'light-card': '#FFFFFF',
+        'light-on-card': '#18181B',
+        'light-elevated': '#F0F1F4',
+        'light-on-elevated': '#18181B',
+        'light-border': '#E5E7EB',
+        'light-muted': '#71717A',
+        'light-primary': '#84A900',
+        'light-on-primary': '#18181B',
+        'light-lime-tint': '#ECFCCB',
+        'light-on-lime-tint': '#3F6212',
+        'light-violet': '#7042C4',
+        'light-on-violet': '#FFFFFF',
+        'light-violet-tint': '#EDE9FE',
+        'light-on-violet-tint': '#5B21B6',
+        'light-success': '#059669',
+        'light-on-success': '#09090B',
+        'light-success-tint': '#D1FAE5',
+        'light-on-success-tint': '#065F46',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-tint': '#FEE2E2',
+        'light-on-error-tint': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '3xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-obsidian text-light-on-surface dark:text-on-obsidian font-body antialiased selection:bg-light-primary dark:selection:bg-electric-lime selection:text-light-on-primary dark:selection:text-on-electric-lime transition-colors duration-state-change">
+  <div class="relative min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Top Header -->
+    <header class="w-full max-w-6xl mx-auto px-gutter-lg lg:px-gutter-xl pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-xl bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">sync_alt</span>
+        </div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-on-obsidian tracking-tight">CareerSync</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint border border-light-violet/30 dark:border-hyper-violet/40">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Built for Next-Gen Engineers</span>
+        </div>
+
+        <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" title="Toggle Light / Dark Mode" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border text-light-on-card dark:text-on-bento-card hover:border-light-primary dark:hover:border-electric-lime transition duration-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">light_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Centered Workspace -->
+    <main class="w-full max-w-6xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-md flex-1 flex flex-col items-center justify-center gap-gutter-lg">
+
+      <!-- Hero Title & Controls -->
+      <div class="text-center flex flex-col items-center gap-gutter-md max-w-2xl">
+        <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface dark:text-on-obsidian text-balance">
+          Your engineering career, synced.
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-muted dark:text-text-muted text-pretty">
+          Students unlock AI-powered course picks, custom roadmaps, and 1-click internship applications. Companies publish roles and review top talent in one place.
+        </p>
+
+        <!-- Account Role Toggle + Login/Sign Up Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+          <!-- Role Toggle Pill -->
+          <div role="tablist" aria-label="Account role" class="inline-flex items-center p-1 rounded-full bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border gap-gutter-xs">
+            <button id="role-tab-candidate" role="tab" aria-selected="true" type="button" onclick="switchRole(&#39;candidate&#39;)" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime transition duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Candidate</span>
+            </button>
+            <button id="role-tab-employer" role="tab" aria-selected="false" type="button" onclick="switchRole(&#39;employer&#39;)" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2 rounded-full bg-transparent text-light-muted dark:text-text-muted hover:text-light-on-card dark:hover:text-on-bento-card transition duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apartment</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Employer</span>
+            </button>
+          </div>
+
+          <!-- Login / Sign Up Mode Pill -->
+          <div role="tablist" aria-label="Authentication mode" class="inline-flex items-center p-1 rounded-full bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border gap-gutter-xs">
+            <button id="auth-mode-login" role="tab" aria-selected="false" type="button" onclick="switchAuthMode(&#39;login&#39;)" class="px-gutter-md py-2 rounded-full bg-transparent text-light-muted dark:text-text-muted hover:text-light-on-card dark:hover:text-on-bento-card transition duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Log In</span>
+            </button>
+            <button id="auth-mode-signup" role="tab" aria-selected="true" type="button" onclick="switchAuthMode(&#39;signup&#39;)" class="px-gutter-md py-2 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-on-elevated dark:text-on-bento-elevated border border-light-border dark:border-bento-border transition duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Sign Up</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Banner (Error / Success Feedback) -->
+      <div id="auth-feedback" class="hidden w-full max-w-4xl px-gutter-md py-3 rounded-2xl border flex items-center justify-between gap-gutter-sm" role="alert">
+        <div class="flex items-center gap-gutter-sm">
+          <span id="auth-feedback-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span id="auth-feedback-text" data-design-text-token="body-md" class="font-body text-body-md"></span>
+        </div>
+        <button type="button" onclick="this.parentElement.classList.add(&#39;hidden&#39;)" aria-label="Dismiss message" class="p-1 rounded-full hover:opacity-75">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- CANDIDATE SIGN UP / ONBOARDING PANEL -->
+      <section id="panel-candidate-signup" class="w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Left Card: Email + 6-Digit OTP Verification -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-violet-tint dark:text-on-violet-tint mb-1">Step 01 · Instant Auth</p>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-card dark:text-on-bento-card">Verify Student Email</h2>
+              </div>
+              <span class="w-10 h-10 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border flex items-center justify-center text-light-on-violet-tint dark:text-on-violet-tint">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+              </span>
+            </header>
+
+            <!-- Email Input -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Student Email</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-light-muted dark:text-text-muted text-[20px] absolute left-4 pointer-events-none">mail</span>
+                <input id="candidate-email" type="email" value="aarav.sharma@gmail.com" placeholder="you@gmail.com" inputmode="email" class="w-full pl-11 pr-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated placeholder:text-light-muted dark:placeholder:text-text-subtle text-body-md focus:border-light-primary dark:focus:border-electric-lime focus:ring-1 focus:ring-light-primary dark:focus:ring-electric-lime focus:outline-none">
+              </div>
+            </label>
+
+            <!-- Password Input -->
+            <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Create Password</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-light-muted dark:text-text-muted text-[20px] absolute left-4 pointer-events-none">lock</span>
+                <input id="candidate-signup-password" type="password" value="SyncDev#2026" placeholder="Min. 8 characters" class="w-full pl-11 pr-12 py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated placeholder:text-light-muted dark:placeholder:text-text-subtle text-body-md focus:border-light-primary dark:focus:border-electric-lime focus:ring-1 focus:ring-light-primary dark:focus:ring-electric-lime focus:outline-none">
+                <button type="button" onclick="togglePasswordField(&#39;candidate-signup-password&#39;, &#39;cand-signup-eye&#39;)" aria-label="Toggle password visibility" class="absolute right-3 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-muted dark:text-text-muted hover:text-light-on-elevated dark:hover:text-on-bento-elevated">
+                  <span id="cand-signup-eye" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <!-- Send 6-Digit OTP CTA -->
+            <button id="send-otp-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="triggerOtpSent()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime hover:opacity-90 active:scale-[0.98] transition duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+              <span id="send-otp-label" data-design-text-token="label-lg" class="font-label text-label-lg">Send 6-Digit OTP</span>
+            </button>
+
+            <!-- 6-Box OTP Code Input -->
+            <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-border dark:border-bento-border">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Enter 6-Digit OTP</span>
+                <span id="otp-status" data-design-text-token="label-md" class="font-label text-label-md text-light-on-success-tint dark:text-on-emerald-tint tabular-nums">Code sent to Email</span>
+              </div>
+              <div class="grid grid-cols-6 gap-gutter-sm" role="group" aria-label="6-digit verification code">
+                <input type="text" maxlength="1" inputmode="numeric" value="4" aria-label="OTP digit 1" class="otp-box w-full h-11 text-center rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-primary/60 dark:border-electric-lime/60 text-light-on-elevated dark:text-on-bento-elevated font-headline text-headline-sm tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+                <input type="text" maxlength="1" inputmode="numeric" value="8" aria-label="OTP digit 2" class="otp-box w-full h-11 text-center rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-primary/60 dark:border-electric-lime/60 text-light-on-elevated dark:text-on-bento-elevated font-headline text-headline-sm tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+                <input type="text" maxlength="1" inputmode="numeric" value="2" aria-label="OTP digit 3" class="otp-box w-full h-11 text-center rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-primary/60 dark:border-electric-lime/60 text-light-on-elevated dark:text-on-bento-elevated font-headline text-headline-sm tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+                <input type="text" maxlength="1" inputmode="numeric" value="9" aria-label="OTP digit 4" class="otp-box w-full h-11 text-center rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-primary/60 dark:border-electric-lime/60 text-light-on-elevated dark:text-on-bento-elevated font-headline text-headline-sm tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+                <input type="text" maxlength="1" inputmode="numeric" value="1" aria-label="OTP digit 5" class="otp-box w-full h-11 text-center rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated font-headline text-headline-sm tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+                <input type="text" maxlength="1" inputmode="numeric" value placeholder="·" aria-label="OTP digit 6" class="otp-box w-full h-11 text-center rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated placeholder:text-light-muted dark:placeholder:text-text-subtle font-headline text-headline-sm tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border">
+            <span class="material-symbols-outlined text-light-on-success-tint dark:text-on-emerald-tint text-[18px]" aria-hidden="true">shield</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-text-muted">Verified session · Syncs with 1-Click Apply</span>
+          </div>
+        </article>
+
+        <!-- Right Card: Candidate Profile Setup -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-7 bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-lime-tint dark:text-on-lime-tint mb-1">Step 02 · Candidate Profile</p>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-card dark:text-on-bento-card">Enable 1-Click Apply</h2>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-success-tint dark:bg-emerald-tint text-light-on-success-tint dark:text-on-emerald-tint border border-light-success/30 dark:border-emerald-state/40">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Saved Once</span>
+            </span>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <!-- Full Name -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Full Name</span>
+              <input id="cand-fullname" type="text" value="Aarav Sharma" placeholder="Enter full name" required class="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md focus:border-light-primary dark:focus:border-electric-lime focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+            </label>
+
+            <!-- College / University -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">College / University</span>
+              <input id="cand-college" type="text" value="IIT Bombay" placeholder="e.g. NIT Trichy" required class="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md focus:border-light-primary dark:focus:border-electric-lime focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+            </label>
+
+            <!-- Engineering Branch -->
+            <label class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Engineering Branch</span>
+              <select class="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md focus:border-light-primary dark:focus:border-electric-lime focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+                <option selected>Computer Science &amp; AI</option>
+                <option>Electronics &amp; Embedded Systems</option>
+                <option>Information Technology</option>
+                <option>Mechanical &amp; Core Engineering</option>
+                <option>Electrical Engineering</option>
+              </select>
+            </label>
+
+            <!-- Graduation Year -->
+            <label class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Graduation Year</span>
+              <select class="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md tabular-nums focus:border-light-primary dark:focus:border-electric-lime focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+                <option selected>2026</option>
+                <option>2027</option>
+                <option>2028</option>
+                <option>2025</option>
+              </select>
+            </label>
+
+            <!-- LinkedIn URL (Optional) -->
+            <label class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">LinkedIn URL (Optional)</span>
+              <input type="url" placeholder="https://linkedin.com/in/username" class="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated placeholder:text-light-muted dark:placeholder:text-text-subtle text-body-md focus:border-light-primary dark:focus:border-electric-lime focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+            </label>
+
+            <!-- GitHub URL (Optional) -->
+            <label class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">GitHub URL (Optional)</span>
+              <input type="url" placeholder="https://github.com/username" class="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated placeholder:text-light-muted dark:placeholder:text-text-subtle text-body-md focus:border-light-primary dark:focus:border-electric-lime focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+            </label>
+          </div>
+
+          <!-- Technical Skills Chips -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Technical Skills</span>
+            <div id="skills-container" class="flex flex-wrap items-center gap-gutter-sm p-2.5 rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border">
+              <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs pl-3 pr-2 py-1 rounded-full bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint border border-light-violet/30 dark:border-hyper-violet/40">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Python</span>
+                <button type="button" onclick="this.parentElement.remove()" aria-label="Remove Python" class="inline-flex items-center justify-center w-4 h-4 rounded-full hover:opacity-75"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span></button>
+              </span>
+              <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs pl-3 pr-2 py-1 rounded-full bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint border border-light-violet/30 dark:border-hyper-violet/40">
+                <span data-design-text-token="label-md" class="font-label text-label-md">PyTorch</span>
+                <button type="button" onclick="this.parentElement.remove()" aria-label="Remove PyTorch" class="inline-flex items-center justify-center w-4 h-4 rounded-full hover:opacity-75"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span></button>
+              </span>
+              <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs pl-3 pr-2 py-1 rounded-full bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint border border-light-violet/30 dark:border-hyper-violet/40">
+                <span data-design-text-token="label-md" class="font-label text-label-md">TypeScript</span>
+                <button type="button" onclick="this.parentElement.remove()" aria-label="Remove TypeScript" class="inline-flex items-center justify-center w-4 h-4 rounded-full hover:opacity-75"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span></button>
+              </span>
+              <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs pl-3 pr-2 py-1 rounded-full bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint border border-light-violet/30 dark:border-hyper-violet/40">
+                <span data-design-text-token="label-md" class="font-label text-label-md">FastAPI</span>
+                <button type="button" onclick="this.parentElement.remove()" aria-label="Remove FastAPI" class="inline-flex items-center justify-center w-4 h-4 rounded-full hover:opacity-75"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span></button>
+              </span>
+              <input id="new-skill-input" type="text" placeholder="+ Add skill &amp; press Enter" onkeydown="addSkillOnEnter(event)" class="bg-transparent border-0 text-body-sm text-light-on-elevated dark:text-on-bento-elevated placeholder:text-light-muted dark:placeholder:text-text-subtle focus:ring-0 py-1 px-2 min-w-[160px]">
+            </div>
+          </div>
+
+          <!-- Terms Consent + CTA -->
+          <div class="pt-gutter-sm border-t border-light-border dark:border-bento-border flex flex-wrap items-center justify-between gap-gutter-md">
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input id="cand-terms" type="checkbox" checked class="rounded bg-light-elevated dark:bg-bento-elevated border-light-border dark:border-outline-strong text-light-primary dark:text-electric-lime focus:ring-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-text-muted">I agree to CareerSync Terms &amp; Privacy Policy</span>
+            </label>
+            <button type="button" onclick="submitCandidateAuth(&#39;signup&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime hover:opacity-90 transition duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Account &amp; Enter</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- CANDIDATE LOGIN PANEL -->
+      <section id="panel-candidate-login" class="hidden w-full max-w-md">
+        <article class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-xl flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-violet-tint dark:text-on-violet-tint mb-1">Candidate Portal</p>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-card dark:text-on-bento-card">Student Sign In</h2>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border flex items-center justify-center text-light-on-violet-tint dark:text-on-violet-tint">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            </span>
+          </header>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Email Address</span>
+            <input id="cand-login-email" type="email" value="aarav.sharma@gmail.com" placeholder="you@gmail.com" class="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Password</span>
+              <button type="button" onclick="openForgotModal()" class="text-light-on-violet-tint dark:text-on-violet-tint hover:underline">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Forgot password?</span>
+              </button>
+            </div>
+            <div class="relative flex items-center">
+              <input id="cand-login-password" type="password" value="SyncDev#2026" class="w-full pl-gutter-md pr-12 py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+              <button type="button" onclick="togglePasswordField(&#39;cand-login-password&#39;, &#39;cand-login-eye&#39;)" aria-label="Toggle password visibility" class="absolute right-3 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-muted dark:text-text-muted">
+                <span id="cand-login-eye" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <button type="button" onclick="submitCandidateAuth(&#39;login&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime hover:opacity-90 transition duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In to Candidate Portal →</span>
+          </button>
+        </article>
+      </section>
+
+      <!-- EMPLOYER LOGIN PANEL -->
+      <section id="panel-employer-login" class="hidden w-full max-w-xl">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-xl flex flex-col gap-gutter-lg">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-violet-tint dark:text-on-violet-tint mb-1">Employer Portal</p>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-card dark:text-on-bento-card">Company Sign In</h2>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-light-violet-tint dark:bg-violet-tint border border-light-violet/30 dark:border-hyper-violet/40 flex items-center justify-center text-light-on-violet-tint dark:text-on-violet-tint">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">corporate_fare</span>
+            </span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-md">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Company Email</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-light-muted dark:text-text-muted text-[20px] absolute left-4 pointer-events-none">domain</span>
+                <input id="employer-email" type="email" value="hiring@sarvam.ai" placeholder="name@company.com" inputmode="email" class="w-full pl-11 pr-gutter-md py-3 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated placeholder:text-light-muted dark:placeholder:text-text-subtle text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+              </div>
+            </label>
+
+            <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Password</span>
+                <button type="button" onclick="openForgotModal()" class="text-light-on-violet-tint dark:text-on-violet-tint hover:underline">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Forgot password?</span>
+                </button>
+              </div>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-light-muted dark:text-text-muted text-[20px] absolute left-4 pointer-events-none">lock</span>
+                <input id="employer-password" type="password" value="SarvamHire#26" placeholder="Enter your password" class="w-full pl-11 pr-12 py-3 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+                <button type="button" onclick="togglePasswordField(&#39;employer-password&#39;, &#39;employer-eye-icon&#39;)" aria-label="Toggle password visibility" class="absolute right-3 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-muted dark:text-text-muted">
+                  <span id="employer-eye-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </label>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="../employer-dashboard/EmployerDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime hover:opacity-90 transition duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In to Employer Hub →</span>
+            </a>
+
+            <div class="flex items-center justify-center pt-gutter-xs">
+              <button type="button" onclick="switchAuthMode(&#39;signup&#39;)" class="text-light-on-violet-tint dark:text-on-violet-tint hover:underline">
+                <span data-design-text-token="label-md" class="font-label text-label-md">New company? Create Employer Account</span>
+              </button>
+            </div>
+
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-text-subtle text-center">
+              Works with company credentials or demo email &amp; password.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- EMPLOYER REGISTRATION PANEL -->
+      <section id="panel-employer-signup" class="hidden w-full max-w-4xl">
+        <article class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-xl flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-md">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-violet-tint dark:text-on-violet-tint mb-1">Employer Registration</p>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-card dark:text-on-bento-card">Register Your Engineering Team</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-muted dark:text-text-muted">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Verification Required</span>
+            </span>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Full Name</span>
+              <input type="text" placeholder="Ananya Iyer" class="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Official Work Email</span>
+              <input type="email" placeholder="ananya@company.com" class="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Password</span>
+              <input type="password" placeholder="Min. 8 characters" class="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Company Name</span>
+              <input type="text" placeholder="Sarvam AI Labs" class="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Company Website</span>
+              <input type="url" placeholder="https://sarvam.ai" class="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+            </label>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Industry</span>
+                <input type="text" placeholder="AI &amp; Cloud" class="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Company Size</span>
+                <select class="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+                  <option>1–50</option>
+                  <option selected>51–200</option>
+                  <option>201–1000</option>
+                  <option>1000+</option>
+                </select>
+              </label>
+            </div>
+            <label class="flex flex-col gap-gutter-xs md:col-span-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-card dark:text-on-bento-card">Company Description &amp; Contact</span>
+              <textarea rows="2" placeholder="Describe your engineering mission and hiring contact phone/email..." class="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime"></textarea>
+            </label>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-light-border dark:border-bento-border flex flex-wrap items-center justify-between gap-gutter-md">
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" checked class="rounded bg-light-elevated dark:bg-bento-elevated border-light-border dark:border-outline-strong text-light-primary dark:text-electric-lime focus:ring-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-text-muted">I agree to Employer Verification Terms</span>
+            </label>
+            <a href="../employer-dashboard/EmployerDashboard.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime hover:opacity-90 transition duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Employer Account →</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Subtle Footer with Restricted Admin Access Link (no public registration) -->
+    <footer class="w-full max-w-6xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm text-light-muted dark:text-text-subtle">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm">CareerSync · Direct Student-to-Engineering-Team Network</span>
+      <div class="flex items-center gap-gutter-md">
+        <a href="../admin-dashboard/AdminDashboard.html" class="hover:underline">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm">Authorized Admin Console</span>
+        </a>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">v2.5 · Dark &amp; Light</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Forgot Password Dialog -->
+  <div id="forgot-modal" class="hidden fixed inset-0 z-50 bg-obsidian/70 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-card dark:text-on-bento-card">Reset Password</h3>
+        <button type="button" onclick="document.getElementById(&#39;forgot-modal&#39;).classList.add(&#39;hidden&#39;)" aria-label="Close modal" class="p-1.5 rounded-full hover:bg-light-elevated dark:hover:bg-bento-elevated">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-text-muted">Enter your registered email to receive a password reset link.</p>
+      <input type="email" placeholder="you@domain.com" class="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+      <button type="button" onclick="document.getElementById(&#39;forgot-modal&#39;).classList.add(&#39;hidden&#39;); showFeedback(&#39;Password reset link sent to your email.&#39;, &#39;success&#39;);" class="w-full py-2.5 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime font-label text-label-lg">
+        <span data-design-text-token="label-lg">Send Reset Link</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let currentRole = 'candidate';
+    let currentAuthMode = 'signup';
+
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem('careersync-theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.getElementById('theme-icon').textContent = 'dark_mode';
+        }
+      } catch (e) {}
+    })();
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
+      try { localStorage.setItem('careersync-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    function updatePanels() {
+      const panels = ['panel-candidate-signup', 'panel-candidate-login', 'panel-employer-login', 'panel-employer-signup'];
+      panels.forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.getElementById('panel-' + currentRole + '-' + currentAuthMode).classList.remove('hidden');
+    }
+
+    function switchRole(role) {
+      currentRole = role;
+      const candBtn = document.getElementById('role-tab-candidate');
+      const empBtn = document.getElementById('role-tab-employer');
+      const activeCls = 'inline-flex items-center gap-gutter-sm px-gutter-lg py-2 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime transition duration-state-change';
+      const idleCls = 'inline-flex items-center gap-gutter-sm px-gutter-lg py-2 rounded-full bg-transparent text-light-muted dark:text-text-muted hover:text-light-on-card dark:hover:text-on-bento-card transition duration-state-change';
+      candBtn.className = role === 'candidate' ? activeCls : idleCls;
+      empBtn.className = role === 'employer' ? activeCls : idleCls;
+      updatePanels();
+    }
+
+    function switchAuthMode(mode) {
+      currentAuthMode = mode;
+      const loginBtn = document.getElementById('auth-mode-login');
+      const signupBtn = document.getElementById('auth-mode-signup');
+      const activeCls = 'px-gutter-md py-2 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-on-elevated dark:text-on-bento-elevated border border-light-border dark:border-bento-border transition duration-state-change';
+      const idleCls = 'px-gutter-md py-2 rounded-full bg-transparent text-light-muted dark:text-text-muted hover:text-light-on-card dark:hover:text-on-bento-card transition duration-state-change';
+      loginBtn.className = mode === 'login' ? activeCls : idleCls;
+      signupBtn.className = mode === 'signup' ? activeCls : idleCls;
+      updatePanels();
+    }
+
+    function togglePasswordField(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function triggerOtpSent() {
+      document.getElementById('send-otp-label').textContent = 'OTP Resent ✓';
+      document.getElementById('otp-status').textContent = 'Fresh 6-digit code sent';
+    }
+
+    function showFeedback(msg, type) {
+      const box = document.getElementById('auth-feedback');
+      const icon = document.getElementById('auth-feedback-icon');
+      const text = document.getElementById('auth-feedback-text');
+      box.classList.remove('hidden');
+      text.textContent = msg;
+      if (type === 'error') {
+        box.className = 'w-full max-w-4xl px-gutter-md py-3 rounded-2xl border bg-light-error-tint dark:bg-crimson-tint text-light-on-error-tint dark:text-on-crimson-tint border-light-error/40 dark:border-crimson-state/40 flex items-center justify-between gap-gutter-sm';
+        icon.textContent = 'error';
+      } else {
+        box.className = 'w-full max-w-4xl px-gutter-md py-3 rounded-2xl border bg-light-success-tint dark:bg-emerald-tint text-light-on-success-tint dark:text-on-emerald-tint border-light-success/40 dark:border-emerald-state/40 flex items-center justify-between gap-gutter-sm';
+        icon.textContent = 'check_circle';
+      }
+    }
+
+    function submitCandidateAuth(mode) {
+      if (mode === 'signup') {
+        const name = document.getElementById('cand-fullname').value.trim();
+        const terms = document.getElementById('cand-terms').checked;
+        if (!name || !terms) {
+          showFeedback('Please enter your full name and accept the Terms & Privacy Policy.', 'error');
+          return;
+        }
+      }
+      window.location.href = '../candidate-dashboard/CandidateDashboard.html';
+    }
+
+    function openForgotModal() {
+      document.getElementById('forgot-modal').classList.remove('hidden');
+    }
+
+    function addSkillOnEnter(e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      const input = e.target;
+      const val = input.value.trim();
+      if (!val) return;
+      const chip = document.createElement('span');
+      chip.className = 'inline-flex items-center gap-gutter-xs pl-3 pr-2 py-1 rounded-full bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint border border-light-violet/30 dark:border-hyper-violet/40';
+      chip.innerHTML = '<span data-design-text-token="label-md" class="font-label text-label-md"></span><button type="button" onclick="this.parentElement.remove()" aria-label="Remove skill" class="inline-flex items-center justify-center w-4 h-4 rounded-full hover:opacity-75"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span></button>';
+      chip.querySelector('span').textContent = val;
+      input.parentElement.insertBefore(chip, input);
+      input.value = '';
+    }
+
+    document.querySelectorAll('.otp-box').forEach((box, idx, boxes) => {
+      box.addEventListener('input', () => {
+        if (box.value.length === 1 && idx < boxes.length - 1) {
+          boxes[idx + 1].focus();
+        }
+      });
+    });
+  </script>
+
+
+</body></html>

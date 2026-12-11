@@ -1,0 +1,6 @@
+{
+  "name": "CareerSync",
+  "description": "Direct student-to-engineering-team network featuring AI courses, career roadmaps, 1-click internship applications, employer hiring hubs, and platform administration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

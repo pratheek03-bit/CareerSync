@@ -1,0 +1,976 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerSync — Candidate Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="203fd8eb69423e2e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian': '#09090B',
+        'on-obsidian': '#F3EFF5',
+        'bento-card': '#141418',
+        'on-bento-card': '#F3EFF5',
+        'bento-elevated': '#1B1B1F',
+        'on-bento-elevated': '#E4E1E7',
+        'bento-border': '#27272A',
+        'electric-lime': '#D4FF00',
+        'on-electric-lime': '#09090B',
+        'lime-tint': '#171E00',
+        'on-lime-tint': '#DDFF5C',
+        'hyper-violet': '#8B5CF6',
+        'on-hyper-violet': '#09090B',
+        'violet-container': '#3C0091',
+        'on-violet-container': '#E9DDFF',
+        'violet-tint': '#23005C',
+        'on-violet-tint': '#D0BCFF',
+        'emerald-state': '#10B981',
+        'on-emerald-state': '#09090B',
+        'emerald-tint': '#002113',
+        'on-emerald-tint': '#4EDEA3',
+        'crimson-state': '#EF4444',
+        'on-crimson-state': '#09090B',
+        'crimson-tint': '#410004',
+        'on-crimson-tint': '#FFB3AD',
+        'text-muted': '#ACAAB0',
+        'text-subtle': '#929095',
+        'outline-strong': '#47464B',
+        'light-surface': '#F7F8FA',
+        'light-on-surface': '#18181B',
+        'light-card': '#FFFFFF',
+        'light-on-card': '#18181B',
+        'light-elevated': '#F0F1F4',
+        'light-on-elevated': '#18181B',
+        'light-border': '#E5E7EB',
+        'light-muted': '#71717A',
+        'light-primary': '#84A900',
+        'light-on-primary': '#18181B',
+        'light-lime-tint': '#ECFCCB',
+        'light-on-lime-tint': '#3F6212',
+        'light-violet': '#7042C4',
+        'light-on-violet': '#FFFFFF',
+        'light-violet-tint': '#EDE9FE',
+        'light-on-violet-tint': '#5B21B6',
+        'light-success': '#059669',
+        'light-on-success': '#09090B',
+        'light-success-tint': '#D1FAE5',
+        'light-on-success-tint': '#065F46',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-tint': '#FEE2E2',
+        'light-on-error-tint': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '3xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-obsidian text-light-on-surface dark:text-on-obsidian font-body antialiased selection:bg-light-primary dark:selection:bg-electric-lime selection:text-light-on-primary dark:selection:text-on-electric-lime transition-colors duration-state-change">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Candidate Sidebar (Exact Order: Overview, AI Courses, AI Roadmap, Internships, My Applications, My Certificates, Resume Builder, My Profile, Settings) -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-card dark:bg-bento-card border-b lg:border-b-0 lg:border-r border-light-border dark:border-bento-border p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-lg lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Mark + Theme Toggle -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="../auth-onboarding/AuthAndOnboarding.html" class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-xl bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sync_alt</span>
+            </div>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-on-obsidian tracking-tight">CareerSync</span>
+          </a>
+
+          <button type="button" onclick="toggleTheme()" title="Toggle Light / Dark Mode" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated hover:border-light-primary dark:hover:border-electric-lime transition duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+          </button>
+        </div>
+
+        <!-- Candidate Navigation Tabs -->
+        <nav aria-label="Candidate workspace" class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto pb-1 lg:pb-0">
+          <button id="nav-overview" type="button" onclick="switchTab(&#39;overview&#39;)" class="cand-nav flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime transition duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+          </button>
+
+          <button id="nav-courses" type="button" onclick="switchTab(&#39;courses&#39;)" class="cand-nav flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-transparent text-light-muted dark:text-text-muted hover:bg-light-elevated dark:hover:bg-bento-elevated hover:text-light-on-card dark:hover:text-on-bento-card transition duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">AI Courses</span>
+          </button>
+
+          <button id="nav-roadmap" type="button" onclick="switchTab(&#39;roadmap&#39;)" class="cand-nav flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-transparent text-light-muted dark:text-text-muted hover:bg-light-elevated dark:hover:bg-bento-elevated hover:text-light-on-card dark:hover:text-on-bento-card transition duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">route</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">AI Roadmap</span>
+          </button>
+
+          <button id="nav-internships" type="button" onclick="switchTab(&#39;internships&#39;)" class="cand-nav flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-transparent text-light-muted dark:text-text-muted hover:bg-light-elevated dark:hover:bg-bento-elevated hover:text-light-on-card dark:hover:text-on-bento-card transition duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Internships</span>
+          </button>
+
+          <button id="nav-applications" type="button" onclick="switchTab(&#39;applications&#39;)" class="cand-nav flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-transparent text-light-muted dark:text-text-muted hover:bg-light-elevated dark:hover:bg-bento-elevated hover:text-light-on-card dark:hover:text-on-bento-card transition duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Applications</span>
+          </button>
+
+          <button id="nav-certificates" type="button" onclick="switchTab(&#39;certificates&#39;)" class="cand-nav flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-transparent text-light-muted dark:text-text-muted hover:bg-light-elevated dark:hover:bg-bento-elevated hover:text-light-on-card dark:hover:text-on-bento-card transition duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspace_premium</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Certificates</span>
+          </button>
+
+          <button id="nav-resume" type="button" onclick="switchTab(&#39;resume&#39;)" class="cand-nav flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-transparent text-light-muted dark:text-text-muted hover:bg-light-elevated dark:hover:bg-bento-elevated hover:text-light-on-card dark:hover:text-on-bento-card transition duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Resume Builder</span>
+          </button>
+
+          <button id="nav-profile" type="button" onclick="switchTab(&#39;profile&#39;)" class="cand-nav flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-transparent text-light-muted dark:text-text-muted hover:bg-light-elevated dark:hover:bg-bento-elevated hover:text-light-on-card dark:hover:text-on-bento-card transition duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Profile</span>
+          </button>
+
+          <button id="nav-settings" type="button" onclick="switchTab(&#39;settings&#39;)" class="cand-nav flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-transparent text-light-muted dark:text-text-muted hover:bg-light-elevated dark:hover:bg-bento-elevated hover:text-light-on-card dark:hover:text-on-bento-card transition duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Mini-Profile Pill ("1-Click Apply Ready") -->
+      <div class="p-gutter-md rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-light-violet-tint dark:bg-violet-tint border border-light-violet/30 dark:border-hyper-violet/40 text-light-on-violet-tint dark:text-on-violet-tint flex items-center justify-center font-headline text-label-lg shrink-0">
+            <span data-design-text-token="label-lg">AS</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-card dark:text-on-bento-card">Aarav Sharma</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-text-subtle">CS &amp; AI · 2026</p>
+          </div>
+        </div>
+        <div class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-success-tint dark:bg-emerald-tint text-light-on-success-tint dark:text-on-emerald-tint border border-light-success/30 dark:border-emerald-state/40">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">1-Click Apply Ready</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl mx-auto w-full flex flex-col gap-gutter-lg">
+
+      <!-- Toast Notification -->
+      <div id="cand-toast" class="hidden fixed bottom-6 right-6 z-50 px-gutter-md py-3 rounded-2xl bg-light-card dark:bg-bento-elevated border border-light-border dark:border-bento-border shadow-lg flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-light-on-success-tint dark:text-on-emerald-tint text-[20px]" aria-hidden="true">check_circle</span>
+        <span id="cand-toast-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-card dark:text-on-bento-card"></span>
+      </div>
+
+      <!-- 1. OVERVIEW TAB -->
+      <section id="tab-overview" class="cand-panel flex flex-col gap-gutter-lg">
+        <!-- Welcome Header -->
+        <header class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-violet-tint dark:text-on-violet-tint">Candidate Overview · /candidate/dashboard</p>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-card dark:text-on-bento-card">Welcome back, Aarav</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-text-muted">Goal: ML Systems &amp; Inference Engineer · IIT Bombay (2026)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="px-gutter-md py-3 rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Profile Completion</p>
+              <p data-design-text-token="headline-sm" class="font-headline text-headline-sm tabular-nums text-light-on-card dark:text-on-bento-card">88%</p>
+            </div>
+            <div class="px-gutter-md py-3 rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border">
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Career Progress</p>
+              <p data-design-text-token="headline-sm" class="font-headline text-headline-sm tabular-nums text-light-on-violet-tint dark:text-on-violet-tint">74% Ready</p>
+            </div>
+          </div>
+        </header>
+
+        <!-- 6 Analytics Cards -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+          <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-2xl p-gutter-md">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Total Applications</p>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums text-light-on-card dark:text-on-bento-card mt-1">12</p>
+          </div>
+          <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-2xl p-gutter-md">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Under Review</p>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums text-light-on-card dark:text-on-bento-card mt-1">5</p>
+          </div>
+          <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-2xl p-gutter-md">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Shortlisted</p>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums text-light-on-violet-tint dark:text-on-violet-tint mt-1">3</p>
+          </div>
+          <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-2xl p-gutter-md">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Selected</p>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums text-light-on-success-tint dark:text-on-emerald-tint mt-1">1</p>
+          </div>
+          <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-2xl p-gutter-md">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Courses Done</p>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums text-light-on-card dark:text-on-bento-card mt-1">4</p>
+          </div>
+          <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-2xl p-gutter-md">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Verified Certs</p>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums text-light-on-success-tint dark:text-on-emerald-tint mt-1">2</p>
+          </div>
+        </div>
+
+        <!-- Career Progress + Weekly Activity Chart -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <article class="lg:col-span-7 bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-card dark:text-on-bento-card">Weekly Learning Activity</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-text-muted">11.5 hrs logged this week · Roadmap 64% complete</p>
+              </div>
+              <button type="button" onclick="switchTab(&#39;roadmap&#39;)" class="px-3 py-1.5 rounded-full bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint font-label text-label-md">
+                <span data-design-text-token="label-md">View Roadmap →</span>
+              </button>
+            </div>
+            <!-- SVG Bar Chart -->
+            <div class="grid grid-cols-7 gap-gutter-sm items-end h-32 pt-gutter-md">
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full rounded-lg bg-light-elevated dark:bg-bento-elevated h-[45%]"></div><span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Mon</span></div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full rounded-lg bg-light-elevated dark:bg-bento-elevated h-[65%]"></div><span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Tue</span></div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full rounded-lg bg-light-violet dark:bg-hyper-violet h-[85%]"></div><span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Wed</span></div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full rounded-lg bg-light-elevated dark:bg-bento-elevated h-[55%]"></div><span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Thu</span></div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full rounded-lg bg-light-primary dark:bg-electric-lime h-[92%]"></div><span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Fri</span></div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full rounded-lg bg-light-elevated dark:bg-bento-elevated h-[40%]"></div><span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Sat</span></div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full rounded-lg bg-light-elevated dark:bg-bento-elevated h-[30%]"></div><span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Sun</span></div>
+            </div>
+            <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm border-t border-light-border dark:border-bento-border">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Acquired: Python, PyTorch, FastAPI</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-violet-tint dark:text-on-violet-tint">Learning: CUDA, vLLM</span>
+            </div>
+          </article>
+
+          <!-- Recent Activity -->
+          <article class="lg:col-span-5 bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-card dark:text-on-bento-card">Recent Activity</h2>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="p-3 rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-card dark:text-on-bento-card">Sarvam AI Labs · Shortlisted</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-text-muted">LLM Inference Intern · 2h ago</p>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-1 rounded-full bg-light-success-tint dark:bg-emerald-tint text-light-on-success-tint dark:text-on-emerald-tint">Shortlisted</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-card dark:text-on-bento-card">DeepLearning.AI Certificate</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-text-muted">Issuer signature verified · Yesterday</p>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-1 rounded-full bg-light-success-tint dark:bg-emerald-tint text-light-on-success-tint dark:text-on-emerald-tint">Verified</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-card dark:text-on-bento-card">KV-Cache Profiling Milestone</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-text-muted">Phase 1 completed · 2d ago</p>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-1 rounded-full bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint">Roadmap</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Recommended Internships & Recommended Learning -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+          <article class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-card dark:text-on-bento-card">Recommended Internships</h2>
+              <button type="button" onclick="switchTab(&#39;internships&#39;)" class="text-light-on-violet-tint dark:text-on-violet-tint hover:underline">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Browse All →</span>
+              </button>
+            </div>
+            <div class="p-gutter-md rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Krutrim AI · Bengaluru</p>
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-card dark:text-on-bento-card">AI Systems Intern</h3>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-1 rounded-full bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint tabular-nums">94% Match</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-text-muted tabular-nums">₹65,000/mo · 6 Months · PyTorch, FastAPI</p>
+              <div class="flex items-center gap-gutter-sm pt-1">
+                <button type="button" onclick="showToast(&#39;Application submitted to Krutrim AI&#39;)" class="px-gutter-md py-1.5 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime font-label text-label-md">
+                  <span data-design-text-token="label-md">1-Click Apply</span>
+                </button>
+                <button type="button" onclick="switchTab(&#39;internships&#39;)" class="px-gutter-md py-1.5 rounded-full bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border text-light-on-card dark:text-on-bento-card font-label text-label-md">
+                  <span data-design-text-token="label-md">View Details</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-card dark:text-on-bento-card">Recommended Learning</h2>
+              <button type="button" onclick="switchTab(&#39;courses&#39;)" class="text-light-on-violet-tint dark:text-on-violet-tint hover:underline">
+                <span data-design-text-token="label-md" class="font-label text-label-md">All Courses →</span>
+              </button>
+            </div>
+            <div class="p-gutter-md rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-violet-tint dark:text-on-violet-tint">Skill Gap: CUDA Kernels</p>
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-card dark:text-on-bento-card">GPU Architectures &amp; CUDA Programming</h3>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums text-light-muted dark:text-text-muted">45%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-card dark:bg-bento-card overflow-hidden">
+                <div class="h-full w-[45%] bg-light-violet dark:bg-hyper-violet rounded-full"></div>
+              </div>
+              <button type="button" onclick="switchTab(&#39;courses&#39;)" class="self-start px-gutter-md py-1.5 rounded-full bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border text-light-on-card dark:text-on-bento-card font-label text-label-md">
+                <span data-design-text-token="label-md">Continue Learning</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. AI COURSES TAB (Preserves existing structure, card styling, and live search bar) -->
+      <section id="tab-courses" class="cand-panel hidden flex flex-col gap-gutter-lg">
+        <header class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint border border-light-violet/30 dark:border-hyper-violet/40">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Gemini-Powered Discovery</span>
+            </div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-on-obsidian">AI Engineering Courses</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-text-muted">Curated technical tracks across Coursera, NPTEL, edX, and freeCodeCamp.</p>
+          </div>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <button type="button" onclick="filterCourseStatus(&#39;All&#39;, this)" class="course-status-btn px-3 py-1.5 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime font-label text-label-md"><span data-design-text-token="label-md">All</span></button>
+            <button type="button" onclick="filterCourseStatus(&#39;Enrolled&#39;, this)" class="course-status-btn px-3 py-1.5 rounded-full bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border text-light-muted dark:text-text-muted font-label text-label-md"><span data-design-text-token="label-md">Enrolled</span></button>
+            <button type="button" onclick="filterCourseStatus(&#39;Saved&#39;, this)" class="course-status-btn px-3 py-1.5 rounded-full bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border text-light-muted dark:text-text-muted font-label text-label-md"><span data-design-text-token="label-md">Saved</span></button>
+            <button type="button" onclick="filterCourseStatus(&#39;Completed&#39;, this)" class="course-status-btn px-3 py-1.5 rounded-full bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border text-light-muted dark:text-text-muted font-label text-label-md"><span data-design-text-token="label-md">Completed</span></button>
+          </div>
+        </header>
+
+        <!-- Preserved Live Gemini Search Bar + Filters -->
+        <div class="bg-light-card dark:bg-bento-card border border-light-violet/40 dark:border-hyper-violet/40 rounded-3xl p-gutter-md flex flex-col md:flex-row items-stretch md:items-center gap-gutter-md">
+          <div class="flex-1 flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-on-violet-tint dark:text-on-violet-tint text-[22px] pl-2" aria-hidden="true">spark</span>
+            <input id="course-search" type="search" oninput="filterCourses()" placeholder="What engineering skill do you want to learn?" class="flex-1 bg-transparent border-0 text-light-on-card dark:text-on-bento-card placeholder:text-light-muted dark:placeholder:text-text-subtle text-body-lg focus:ring-0">
+          </div>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <select id="course-diff-filter" onchange="filterCourses()" class="px-3 py-1.5 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-label-md">
+              <option value="All">All Levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+            <select id="course-provider-filter" onchange="filterCourses()" class="px-3 py-1.5 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-label-md">
+              <option value="All">All Providers</option>
+              <option value="Coursera">Coursera</option>
+              <option value="NPTEL">NPTEL</option>
+              <option value="edX">edX</option>
+              <option value="freeCodeCamp">freeCodeCamp</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Course Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <article class="course-card h-full bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col justify-between gap-gutter-md" data-diff="Intermediate" data-provider="Coursera" data-status="Enrolled">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint">Coursera</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-muted dark:text-text-muted">Intermediate · 16h</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-card dark:text-on-bento-card">Generative AI with Large Language Models</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-text-muted">Fine-tuning, LoRA, RLHF, and quantization strategies for real inference workloads.</p>
+              <div class="w-full h-1.5 rounded-full bg-light-elevated dark:bg-bento-elevated overflow-hidden"><div class="h-full w-[70%] bg-light-violet dark:bg-hyper-violet"></div></div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-success-tint dark:text-on-emerald-tint">Enrolled · 70%</span>
+              <a href="#course-coursera" class="px-gutter-lg py-2 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-on-elevated dark:text-on-bento-elevated border border-light-border dark:border-bento-border hover:border-light-primary dark:hover:border-electric-lime font-label text-label-md">
+                <span data-design-text-token="label-md">Open Course ↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="course-card h-full bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col justify-between gap-gutter-md" data-diff="Advanced" data-provider="NPTEL" data-status="Enrolled">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-light-lime-tint dark:bg-lime-tint text-light-on-lime-tint dark:text-on-lime-tint">NPTEL</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-muted dark:text-text-muted">Advanced · 24h</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-card dark:text-on-bento-card">GPU Architectures &amp; CUDA Programming</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-text-muted">IIT Madras deep dive into warp scheduling, shared memory tiling, and kernel profiling.</p>
+              <div class="w-full h-1.5 rounded-full bg-light-elevated dark:bg-bento-elevated overflow-hidden"><div class="h-full w-[45%] bg-light-violet dark:bg-hyper-violet"></div></div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-violet-tint dark:text-on-violet-tint">Enrolled · 45%</span>
+              <a href="#course-nptel" class="px-gutter-lg py-2 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-on-elevated dark:text-on-bento-elevated border border-light-border dark:border-bento-border hover:border-light-primary dark:hover:border-electric-lime font-label text-label-md">
+                <span data-design-text-token="label-md">Open Course ↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="course-card h-full bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col justify-between gap-gutter-md" data-diff="Intermediate" data-provider="edX" data-status="Saved">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint">edX</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-muted dark:text-text-muted">Intermediate · 12h</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-card dark:text-on-bento-card">TinyML &amp; Embedded Edge Inference</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-text-muted">Deploy quantized neural networks onto ARM Cortex-M microcontrollers.</p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Saved</span>
+              <a href="#course-edx" class="px-gutter-lg py-2 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-on-elevated dark:text-on-bento-elevated border border-light-border dark:border-bento-border hover:border-light-primary dark:hover:border-electric-lime font-label text-label-md">
+                <span data-design-text-token="label-md">Open Course ↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="course-card h-full bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col justify-between gap-gutter-md" data-diff="Beginner" data-provider="freeCodeCamp" data-status="Completed">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-light-success-tint dark:bg-emerald-tint text-light-on-success-tint dark:text-on-emerald-tint">freeCodeCamp</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-muted dark:text-text-muted">Beginner · 10h</span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-card dark:text-on-bento-card">Full-Stack TypeScript &amp; FastAPI Systems</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-text-muted">Build production REST/WebSocket backends with Postgres, Redis, and Docker.</p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-success-tint dark:text-on-emerald-tint">Completed ✓</span>
+              <a href="#course-fcc" class="px-gutter-lg py-2 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-on-elevated dark:text-on-bento-elevated border border-light-border dark:border-bento-border hover:border-light-primary dark:hover:border-electric-lime font-label text-label-md">
+                <span data-design-text-token="label-md">Open Course ↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. AI ROADMAP TAB -->
+      <section id="tab-roadmap" class="cand-panel hidden flex flex-col gap-gutter-lg">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-on-obsidian">AI Career Roadmap</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-text-muted">Structured timeline tailored to your target role, skills, and deadline.</p>
+          </div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg px-4 py-1.5 rounded-full bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint tabular-nums">64% Overall Completion</span>
+        </header>
+
+        <!-- Generator Controls -->
+        <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-md grid grid-cols-1 md:grid-cols-4 gap-gutter-sm items-end">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Target Role</span>
+            <input type="text" value="ML Systems &amp; Inference Engineer" class="px-3 py-2 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Current Skills</span>
+            <input type="text" value="Python, PyTorch, FastAPI" class="px-3 py-2 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">Target Timeline</span>
+            <select class="px-3 py-2 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md">
+              <option selected>6 Weeks</option>
+              <option>12 Weeks</option>
+              <option>6 Months</option>
+            </select>
+          </label>
+          <button type="button" onclick="showToast(&#39;AI Roadmap regenerated for your target role&#39;)" class="px-gutter-lg py-2.5 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime font-label text-label-lg">
+            <span data-design-text-token="label-lg">Regenerate Roadmap</span>
+          </button>
+        </div>
+
+        <!-- Learning Phases -->
+        <div class="flex flex-col gap-gutter-md">
+          <article class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-violet-tint dark:text-on-violet-tint">Current Phase · Weeks 1–3</p>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-card dark:text-on-bento-card">Transformer Internals &amp; PyTorch Profiling</h2>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-light-success-tint dark:bg-emerald-tint text-light-on-success-tint dark:text-on-emerald-tint">2/3 Tasks Done</span>
+            </header>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="flex items-center gap-gutter-sm p-3 rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border cursor-pointer">
+                  <input type="checkbox" checked class="rounded text-light-primary dark:text-electric-lime">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-elevated dark:text-on-bento-elevated">Implement Multi-Head Attention from scratch</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm p-3 rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border cursor-pointer">
+                  <input type="checkbox" checked class="rounded text-light-primary dark:text-electric-lime">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-elevated dark:text-on-bento-elevated">Profile KV-Cache memory footprint</span>
+                </label>
+                <label class="flex items-center gap-gutter-sm p-3 rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border cursor-pointer">
+                  <input type="checkbox" class="rounded text-light-primary dark:text-electric-lime">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-elevated dark:text-on-bento-elevated">Benchmark INT8 vs FP16 throughput</span>
+                </label>
+              </div>
+              <div class="p-gutter-md rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border flex flex-col justify-between gap-gutter-sm">
+                <div>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-violet-tint dark:text-on-violet-tint">Recommended Course &amp; Project</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-elevated dark:text-on-bento-elevated mt-1">Build a streaming token server in FastAPI alongside NPTEL GPU Architectures.</p>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-text-muted">Estimated duration: 18 hours</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. INTERNSHIPS TAB (Immediately after AI Roadmap) -->
+      <section id="tab-internships" class="cand-panel hidden flex flex-col gap-gutter-lg">
+        <header class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-on-obsidian">Open Internships</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-text-muted">AI-matched engineering roles with 1-click application.</p>
+          </div>
+          <select id="internship-sort" onchange="filterInternships()" class="px-3 py-2 rounded-full bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border text-light-on-card dark:text-on-bento-card text-label-md">
+            <option>Sort: AI Relevance</option>
+            <option>Sort: Highest Stipend</option>
+            <option>Sort: Newest</option>
+          </select>
+        </header>
+
+        <!-- Search & Multi-Filters -->
+        <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-col md:flex-row gap-gutter-sm">
+            <div class="relative flex-1 flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-light-muted dark:text-text-muted text-[20px] absolute left-4 pointer-events-none">search</span>
+              <input id="internship-search" type="search" oninput="filterInternships()" placeholder="Search roles, companies, or skills..." class="w-full pl-11 pr-gutter-md py-2.5 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-electric-lime">
+            </div>
+            <select id="mode-filter" onchange="filterInternships()" class="px-4 py-2 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated text-label-md">
+              <option value="All">Work Mode: All</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="On-site">On-site</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Branch filters">
+            <button type="button" data-branch="All" onclick="setBranch(&#39;All&#39;)" class="branch-pill px-gutter-md py-1.5 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime font-label text-label-md"><span data-design-text-token="label-md">All</span></button>
+            <button type="button" data-branch="Software" onclick="setBranch(&#39;Software&#39;)" class="branch-pill px-gutter-md py-1.5 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-muted dark:text-text-muted border border-light-border dark:border-bento-border font-label text-label-md"><span data-design-text-token="label-md">Software</span></button>
+            <button type="button" data-branch="AI/ML" onclick="setBranch(&#39;AI/ML&#39;)" class="branch-pill px-gutter-md py-1.5 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-muted dark:text-text-muted border border-light-border dark:border-bento-border font-label text-label-md"><span data-design-text-token="label-md">AI/ML</span></button>
+            <button type="button" data-branch="Embedded" onclick="setBranch(&#39;Embedded&#39;)" class="branch-pill px-gutter-md py-1.5 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-muted dark:text-text-muted border border-light-border dark:border-bento-border font-label text-label-md"><span data-design-text-token="label-md">Embedded</span></button>
+            <button type="button" data-branch="Core" onclick="setBranch(&#39;Core&#39;)" class="branch-pill px-gutter-md py-1.5 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-muted dark:text-text-muted border border-light-border dark:border-bento-border font-label text-label-md"><span data-design-text-token="label-md">Core</span></button>
+          </div>
+        </div>
+
+        <!-- Internship Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <article class="internship-card h-full bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col justify-between gap-gutter-md" data-branch="AI/ML" data-mode="Hybrid">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-violet-tint dark:text-on-violet-tint">Sarvam AI Labs · 96% AI Match</p>
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-card dark:text-on-bento-card">LLM Inference Intern</h2>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums px-3 py-1 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border">₹75,000/mo</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-text-muted">Bengaluru (Hybrid) · 6 Months · Deadline: Dec 28</p>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-muted dark:text-text-muted">PyTorch</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-muted dark:text-text-muted">CUDA</span>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-border dark:border-bento-border flex items-center gap-gutter-sm">
+              <button type="button" onclick="openInternDetail(&#39;LLM Inference Intern&#39;, &#39;Sarvam AI Labs&#39;, &#39;₹75,000/mo · 6 Months · Bengaluru (Hybrid)&#39;)" class="px-gutter-md py-2 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated font-label text-label-md">
+                <span data-design-text-token="label-md">View Details</span>
+              </button>
+              <button type="button" class="flex-1 py-2 rounded-full bg-light-success-tint dark:bg-emerald-tint text-light-on-success-tint dark:text-on-emerald-tint font-label text-label-md">
+                <span data-design-text-token="label-md">Application Submitted ✓</span>
+              </button>
+            </footer>
+          </article>
+
+          <article class="internship-card h-full bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col justify-between gap-gutter-md" data-branch="Software" data-mode="Remote">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-violet-tint dark:text-on-violet-tint">Razorpay Core · 89% AI Match</p>
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-card dark:text-on-bento-card">Distributed Systems Intern</h2>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums px-3 py-1 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border">₹60,000/mo</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-text-muted">Remote · 6 Months · Deadline: Jan 05</p>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-muted dark:text-text-muted">Go</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-muted dark:text-text-muted">Kafka</span>
+              </div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-border dark:border-bento-border flex items-center gap-gutter-sm">
+              <button type="button" onclick="openInternDetail(&#39;Distributed Systems Intern&#39;, &#39;Razorpay Core&#39;, &#39;₹60,000/mo · 6 Months · Remote&#39;)" class="px-gutter-md py-2 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated font-label text-label-md">
+                <span data-design-text-token="label-md">View Details</span>
+              </button>
+              <button type="button" onclick="applyNow(this)" class="flex-1 py-2 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime font-label text-label-md">
+                <span data-design-text-token="label-md">1-Click Apply</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. MY APPLICATIONS TAB -->
+      <section id="tab-applications" class="cand-panel hidden flex flex-col gap-gutter-lg">
+        <header>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-on-obsidian">My Applications</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-text-muted">Track every submission across Applied, Under Review, Shortlisted, Interview, and Selected stages.</p>
+        </header>
+
+        <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-border dark:border-bento-border text-light-muted dark:text-text-muted">
+                  <th class="p-gutter-md font-label text-label-md">Company</th>
+                  <th class="p-gutter-md font-label text-label-md">Internship Title</th>
+                  <th class="p-gutter-md font-label text-label-md">Applied Date</th>
+                  <th class="p-gutter-md font-label text-label-md">Current Status</th>
+                  <th class="p-gutter-md font-label text-label-md">Last Updated</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-border dark:divide-bento-border">
+                <tr>
+                  <td class="p-gutter-md font-label text-label-lg">Sarvam AI Labs</td>
+                  <td class="p-gutter-md font-body text-body-md">LLM Inference Intern</td>
+                  <td class="p-gutter-md font-body text-body-sm tabular-nums text-light-muted dark:text-text-muted">Dec 04, 2026</td>
+                  <td class="p-gutter-md"><span class="px-3 py-1 rounded-full bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint font-label text-label-md">Interview</span></td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-muted dark:text-text-muted">2 hours ago</td>
+                </tr>
+                <tr>
+                  <td class="p-gutter-md font-label text-label-lg">Krutrim AI</td>
+                  <td class="p-gutter-md font-body text-body-md">AI Systems Intern</td>
+                  <td class="p-gutter-md font-body text-body-sm tabular-nums text-light-muted dark:text-text-muted">Dec 01, 2026</td>
+                  <td class="p-gutter-md"><span class="px-3 py-1 rounded-full bg-light-success-tint dark:bg-emerald-tint text-light-on-success-tint dark:text-on-emerald-tint font-label text-label-md">Shortlisted</span></td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-muted dark:text-text-muted">1 day ago</td>
+                </tr>
+                <tr>
+                  <td class="p-gutter-md font-label text-label-lg">Postman</td>
+                  <td class="p-gutter-md font-body text-body-md">API Platform Intern</td>
+                  <td class="p-gutter-md font-body text-body-sm tabular-nums text-light-muted dark:text-text-muted">Nov 24, 2026</td>
+                  <td class="p-gutter-md"><span class="px-3 py-1 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-muted dark:text-text-muted font-label text-label-md">Under Review</span></td>
+                  <td class="p-gutter-md font-body text-body-sm text-light-muted dark:text-text-muted">4 days ago</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. MY CERTIFICATES TAB -->
+      <section id="tab-certificates" class="cand-panel hidden flex flex-col gap-gutter-lg">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-on-obsidian">My Certificates</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-text-muted">Upload credentials (PDF, PNG, JPG). Uploaded files undergo issuer &amp; ID verification before receiving Verified status.</p>
+          </div>
+          <button type="button" onclick="uploadCertificateMock()" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg">Upload Certificate</span>
+          </button>
+        </header>
+
+        <div id="cert-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <article class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">DeepLearning.AI · Coursera</p>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-card dark:text-on-bento-card">Deep Learning Specialization</h2>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-light-success-tint dark:bg-emerald-tint text-light-on-success-tint dark:text-on-emerald-tint">Verified</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-text-muted tabular-nums">ID: CRSA-89241-DL · Issued Oct 14, 2026 · QR Verified</p>
+            <div class="flex gap-gutter-sm pt-gutter-sm border-t border-light-border dark:border-bento-border">
+              <button type="button" onclick="showToast(&#39;Verification report downloaded&#39;)" class="px-3 py-1.5 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border font-label text-label-md">Download Report</button>
+              <button type="button" onclick="showToast(&#39;Shareable verification link copied&#39;)" class="px-3 py-1.5 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border font-label text-label-md">Share Link</button>
+            </div>
+          </article>
+
+          <article class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-light-muted dark:text-text-muted">IIT Madras · NPTEL</p>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-card dark:text-on-bento-card">GPU Architectures &amp; CUDA</h2>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint">Review Required</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-text-muted tabular-nums">ID: NPTEL26-CS94 · Uploaded Dec 10, 2026 · Awaiting issuer check</p>
+            <div class="flex gap-gutter-sm pt-gutter-sm border-t border-light-border dark:border-bento-border">
+              <button type="button" onclick="showToast(&#39;Certificate preview opened&#39;)" class="px-3 py-1.5 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border font-label text-label-md">Preview File</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7. RESUME BUILDER TAB -->
+      <section id="tab-resume" class="cand-panel hidden flex flex-col gap-gutter-lg">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-on-obsidian">Resume Builder</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-text-muted">Live engineering resume preview with AI bullet suggestions and PDF export.</p>
+          </div>
+          <div class="flex gap-gutter-sm">
+            <button type="button" onclick="showToast(&#39;AI summary suggestion applied&#39;)" class="px-gutter-md py-2 rounded-full bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint font-label text-label-md">AI Suggest</button>
+            <button type="button" onclick="showToast(&#39;Resume saved &amp; PDF ready&#39;)" class="px-gutter-lg py-2 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime font-label text-label-lg">Download PDF</button>
+          </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-5 bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Professional Summary</span>
+              <textarea id="res-summary" oninput="document.getElementById(&#39;prev-summary&#39;).textContent=this.value" rows="3" class="px-3 py-2 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md">Computer Science &amp; AI undergraduate at IIT Bombay building low-latency LLM inference pipelines in PyTorch and FastAPI.</textarea>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Key Project</span>
+              <input type="text" value="TokenStream — Continuous-batching FastAPI inference server" class="px-3 py-2 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Template</span>
+              <select class="px-3 py-2 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md">
+                <option selected>Engineering Minimal (ATS)</option>
+                <option>Technical Two-Column</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="lg:col-span-7 bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="border-b border-light-border dark:border-bento-border pb-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-card dark:text-on-bento-card">Aarav Sharma</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-text-muted">aarav.sharma@gmail.com · IIT Bombay · B.Tech CS &amp; AI (2026)</p>
+            </div>
+            <div>
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-violet-tint dark:text-on-violet-tint">Summary</h3>
+              <p id="prev-summary" data-design-text-token="body-md" class="font-body text-body-md mt-1">Computer Science &amp; AI undergraduate at IIT Bombay building low-latency LLM inference pipelines in PyTorch and FastAPI.</p>
+            </div>
+            <div>
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-violet-tint dark:text-on-violet-tint">Technical Skills</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md mt-1">Python, PyTorch, CUDA, TypeScript, FastAPI, Docker, Redis</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. MY PROFILE TAB -->
+      <section id="tab-profile" class="cand-panel hidden flex flex-col gap-gutter-lg">
+        <header class="flex items-center justify-between">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-on-obsidian">My Profile</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-text-muted">88% complete · Used for 1-Click Apply submissions</p>
+          </div>
+          <button type="button" onclick="showToast(&#39;Profile saved&#39;)" class="px-gutter-lg py-2.5 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime font-label text-label-lg">Save Changes</button>
+        </header>
+        <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">Full Name</span><input type="text" value="Aarav Sharma" class="px-3 py-2 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md"></label>
+          <label class="flex flex-col gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">University</span><input type="text" value="IIT Bombay" class="px-3 py-2 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md"></label>
+          <label class="flex flex-col gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">LinkedIn URL</span><input type="url" value="https://linkedin.com/in/aarav-sharma" class="px-3 py-2 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md"></label>
+          <label class="flex flex-col gap-1"><span data-design-text-token="label-md" class="font-label text-label-md">GitHub URL</span><input type="url" value="https://github.com/aarav-dev" class="px-3 py-2 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md"></label>
+        </div>
+      </section>
+
+      <!-- 9. SETTINGS TAB -->
+      <section id="tab-settings" class="cand-panel hidden flex flex-col gap-gutter-lg">
+        <header>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-on-obsidian">Settings</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-text-muted">Manage account security, theme preference, and privacy controls.</p>
+        </header>
+        <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between py-2 border-b border-light-border dark:border-bento-border">
+            <div>
+              <p data-design-text-token="title-md" class="font-headline text-title-md">Appearance</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-text-muted">Switch between Dark Mode (default) and Light Mode</p>
+            </div>
+            <button type="button" onclick="toggleTheme()" class="px-4 py-2 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border font-label text-label-md">Toggle Theme</button>
+          </div>
+          <div class="flex items-center justify-between py-2">
+            <div>
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-error-tint dark:text-on-crimson-tint">Delete Account</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-text-muted">Permanently remove your CareerSync candidate profile</p>
+            </div>
+            <button type="button" onclick="confirmDeleteAccount()" class="px-4 py-2 rounded-full bg-light-error-tint dark:bg-crimson-tint text-light-on-error-tint dark:text-on-crimson-tint font-label text-label-md">Delete Account</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Internship Detail Modal -->
+  <div id="intern-detail-modal" class="hidden fixed inset-0 z-50 bg-obsidian/70 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-lg bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between">
+        <div>
+          <p id="modal-intern-company" data-design-text-token="label-md" class="font-label text-label-md text-light-on-violet-tint dark:text-on-violet-tint"></p>
+          <h3 id="modal-intern-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm"></h3>
+          <p id="modal-intern-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-text-muted mt-1"></p>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;intern-detail-modal&#39;).classList.add(&#39;hidden&#39;)" aria-label="Close" class="p-1.5 rounded-full hover:bg-light-elevated dark:hover:bg-bento-elevated">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-text-muted">Work directly with core infrastructure engineers on production latency optimization, automated evaluation suites, and distributed deployment.</p>
+      <button type="button" onclick="document.getElementById(&#39;intern-detail-modal&#39;).classList.add(&#39;hidden&#39;); showToast(&#39;Application submitted via 1-Click Apply&#39;);" class="w-full py-2.5 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime font-label text-label-lg">1-Click Apply Now</button>
+    </div>
+  </div>
+
+  <script>
+    let activeBranch = 'All';
+
+    (function initTheme() {
+      try {
+        if (localStorage.getItem('careersync-theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.getElementById('theme-icon').textContent = 'dark_mode';
+        }
+      } catch (e) {}
+    })();
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
+      try { localStorage.setItem('careersync-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.cand-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.cand-nav').forEach(b => {
+        b.className = 'cand-nav flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-transparent text-light-muted dark:text-text-muted hover:bg-light-elevated dark:hover:bg-bento-elevated hover:text-light-on-card dark:hover:text-on-bento-card transition duration-state-change shrink-0';
+      });
+      document.getElementById('nav-' + tab).className = 'cand-nav flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime transition duration-state-change shrink-0';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('cand-toast');
+      document.getElementById('cand-toast-text').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function setBranch(branch) {
+      activeBranch = branch;
+      document.querySelectorAll('.branch-pill').forEach(pill => {
+        pill.className = pill.dataset.branch === branch
+          ? 'branch-pill px-gutter-md py-1.5 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime font-label text-label-md'
+          : 'branch-pill px-gutter-md py-1.5 rounded-full bg-light-elevated dark:bg-bento-elevated text-light-muted dark:text-text-muted border border-light-border dark:border-bento-border font-label text-label-md';
+      });
+      filterInternships();
+    }
+
+    function filterInternships() {
+      const q = document.getElementById('internship-search').value.toLowerCase();
+      const mode = document.getElementById('mode-filter').value;
+      document.querySelectorAll('.internship-card').forEach(card => {
+        const okBranch = activeBranch === 'All' || card.dataset.branch === activeBranch;
+        const okMode = mode === 'All' || card.dataset.mode === mode;
+        const okQuery = card.textContent.toLowerCase().includes(q);
+        card.classList.toggle('hidden', !(okBranch && okMode && okQuery));
+      });
+    }
+
+    function applyNow(btn) {
+      btn.className = 'flex-1 py-2 rounded-full bg-light-success-tint dark:bg-emerald-tint text-light-on-success-tint dark:text-on-emerald-tint font-label text-label-md';
+      btn.innerHTML = '<span data-design-text-token="label-md">Application Submitted ✓</span>';
+      showToast('1-Click Application submitted');
+    }
+
+    function openInternDetail(title, company, meta) {
+      document.getElementById('modal-intern-title').textContent = title;
+      document.getElementById('modal-intern-company').textContent = company;
+      document.getElementById('modal-intern-meta').textContent = meta;
+      document.getElementById('intern-detail-modal').classList.remove('hidden');
+    }
+
+    let activeCourseStatus = 'All';
+    function filterCourseStatus(status, btn) {
+      activeCourseStatus = status;
+      document.querySelectorAll('.course-status-btn').forEach(b => {
+        b.className = 'course-status-btn px-3 py-1.5 rounded-full bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border text-light-muted dark:text-text-muted font-label text-label-md';
+      });
+      btn.className = 'course-status-btn px-3 py-1.5 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime font-label text-label-md';
+      filterCourses();
+    }
+
+    function filterCourses() {
+      const q = document.getElementById('course-search').value.toLowerCase();
+      const diff = document.getElementById('course-diff-filter').value;
+      const prov = document.getElementById('course-provider-filter').value;
+      document.querySelectorAll('.course-card').forEach(card => {
+        const okStatus = activeCourseStatus === 'All' || card.dataset.status === activeCourseStatus;
+        const okDiff = diff === 'All' || card.dataset.diff === diff;
+        const okProv = prov === 'All' || card.dataset.provider === prov;
+        const okQ = card.textContent.toLowerCase().includes(q);
+        card.classList.toggle('hidden', !(okStatus && okDiff && okProv && okQ));
+      });
+    }
+
+    function uploadCertificateMock() {
+      showToast('Certificate uploaded with status: Review Required');
+    }
+
+    function confirmDeleteAccount() {
+      if (confirm('Are you sure you want to permanently delete your CareerSync account?')) {
+        showToast('Account deletion request scheduled');
+      }
+    }
+  </script>
+
+
+</body></html>

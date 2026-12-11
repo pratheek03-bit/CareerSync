@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerSync — Admin Console</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="203fd8eb69423e2e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian': '#09090B',
+        'on-obsidian': '#F3EFF5',
+        'bento-card': '#141418',
+        'on-bento-card': '#F3EFF5',
+        'bento-elevated': '#1B1B1F',
+        'on-bento-elevated': '#E4E1E7',
+        'bento-border': '#27272A',
+        'electric-lime': '#D4FF00',
+        'on-electric-lime': '#09090B',
+        'lime-tint': '#171E00',
+        'on-lime-tint': '#DDFF5C',
+        'hyper-violet': '#8B5CF6',
+        'on-hyper-violet': '#09090B',
+        'violet-container': '#3C0091',
+        'on-violet-container': '#E9DDFF',
+        'violet-tint': '#23005C',
+        'on-violet-tint': '#D0BCFF',
+        'emerald-state': '#10B981',
+        'on-emerald-state': '#09090B',
+        'emerald-tint': '#002113',
+        'on-emerald-tint': '#4EDEA3',
+        'crimson-state': '#EF4444',
+        'on-crimson-state': '#09090B',
+        'crimson-tint': '#410004',
+        'on-crimson-tint': '#FFB3AD',
+        'text-muted': '#ACAAB0',
+        'text-subtle': '#929095',
+        'outline-strong': '#47464B',
+        'light-surface': '#F7F8FA',
+        'light-on-surface': '#18181B',
+        'light-card': '#FFFFFF',
+        'light-on-card': '#18181B',
+        'light-elevated': '#F0F1F4',
+        'light-on-elevated': '#18181B',
+        'light-border': '#E5E7EB',
+        'light-muted': '#71717A',
+        'light-primary': '#84A900',
+        'light-on-primary': '#18181B',
+        'light-lime-tint': '#ECFCCB',
+        'light-on-lime-tint': '#3F6212',
+        'light-violet': '#7042C4',
+        'light-on-violet': '#FFFFFF',
+        'light-violet-tint': '#EDE9FE',
+        'light-on-violet-tint': '#5B21B6',
+        'light-success': '#059669',
+        'light-on-success': '#09090B',
+        'light-success-tint': '#D1FAE5',
+        'light-on-success-tint': '#065F46',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-tint': '#FEE2E2',
+        'light-on-error-tint': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '3xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-obsidian text-light-on-surface dark:text-on-obsidian font-body antialiased selection:bg-light-primary dark:selection:bg-electric-lime selection:text-light-on-primary dark:selection:text-on-electric-lime transition-colors duration-state-change">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Completely Separate Admin Sidebar (Exact Order: Overview, Candidates, Employers, Employer Verification, Internship Moderation, Certificate Verification, Reports & Analytics, Audit Logs, Settings) -->
+    <aside class="w-full lg:w-72 shrink-0 bg-light-card dark:bg-bento-card border-b lg:border-b-0 lg:border-r border-light-border dark:border-bento-border p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-lg lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="../auth-onboarding/AuthAndOnboarding.html" class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-xl bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+            </div>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-on-obsidian tracking-tight">CareerSync</span>
+          </a>
+
+          <button type="button" onclick="toggleTheme()" title="Toggle Light / Dark Mode" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-light-on-elevated dark:text-on-bento-elevated hover:border-light-primary dark:hover:border-electric-lime transition duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+          </button>
+        </div>
+
+        <nav aria-label="Admin console" class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto pb-1 lg:pb-0">
+          <button id="adm-nav-overview" type="button" onclick="switchAdmTab(&#39;overview&#39;)" class="adm-nav flex items-center text-left whitespace-nowrap gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime transition duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+          </button>
+          <button id="adm-nav-candidates" type="button" onclick="switchAdmTab(&#39;candidates&#39;)" class="adm-nav flex items-center text-left whitespace-nowrap gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-transparent text-light-muted dark:text-text-muted hover:bg-light-elevated dark:hover:bg-bento-elevated transition duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Candidates</span>
+          </button>
+          <button id="adm-nav-employers" type="button" onclick="switchAdmTab(&#39;employers&#39;)" class="adm-nav flex items-center text-left whitespace-nowrap gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-transparent text-light-muted dark:text-text-muted hover:bg-light-elevated dark:hover:bg-bento-elevated transition duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apartment</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Employers</span>
+          </button>
+          <button id="adm-nav-verification" type="button" onclick="switchAdmTab(&#39;verification&#39;)" class="adm-nav flex items-center text-left whitespace-nowrap gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-transparent text-light-muted dark:text-text-muted hover:bg-light-elevated dark:hover:bg-bento-elevated transition duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Employer Verification</span>
+          </button>
+          <button id="adm-nav-moderation" type="button" onclick="switchAdmTab(&#39;moderation&#39;)" class="adm-nav flex items-center text-left whitespace-nowrap gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-transparent text-light-muted dark:text-text-muted hover:bg-light-elevated dark:hover:bg-bento-elevated transition duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">gavel</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Internship Moderation</span>
+          </button>
+          <button id="adm-nav-certificates" type="button" onclick="switchAdmTab(&#39;certificates&#39;)" class="adm-nav flex items-center text-left whitespace-nowrap gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-transparent text-light-muted dark:text-text-muted hover:bg-light-elevated dark:hover:bg-bento-elevated transition duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspace_premium</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Certificate Verification</span>
+          </button>
+          <button id="adm-nav-reports" type="button" onclick="switchAdmTab(&#39;reports&#39;)" class="adm-nav flex items-center text-left whitespace-nowrap gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-transparent text-light-muted dark:text-text-muted hover:bg-light-elevated dark:hover:bg-bento-elevated transition duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reports &amp; Analytics</span>
+          </button>
+          <button id="adm-nav-audit" type="button" onclick="switchAdmTab(&#39;audit&#39;)" class="adm-nav flex items-center text-left whitespace-nowrap gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-transparent text-light-muted dark:text-text-muted hover:bg-light-elevated dark:hover:bg-bento-elevated transition duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Audit Logs</span>
+          </button>
+          <button id="adm-nav-settings" type="button" onclick="switchAdmTab(&#39;settings&#39;)" class="adm-nav flex items-center text-left whitespace-nowrap gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-transparent text-light-muted dark:text-text-muted hover:bg-light-elevated dark:hover:bg-bento-elevated transition duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Restricted Admin Pill -->
+      <div class="p-gutter-md rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border flex flex-col gap-gutter-xs">
+        <p data-design-text-token="label-lg" class="font-label text-label-lg">Admin Console</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-text-muted">/admin/dashboard · Restricted</p>
+      </div>
+    </aside>
+
+    <!-- Main Admin Workspace -->
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl pb-24 max-w-6xl mx-auto w-full flex flex-col gap-gutter-lg">
+
+      <div id="adm-toast" class="hidden fixed bottom-6 right-6 z-50 px-gutter-md py-3 rounded-2xl bg-light-card dark:bg-bento-elevated border border-light-border dark:border-bento-border shadow-lg flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-light-on-success-tint dark:text-on-emerald-tint text-[20px]" aria-hidden="true">check_circle</span>
+        <span id="adm-toast-text" data-design-text-token="body-md" class="font-body text-body-md"></span>
+      </div>
+
+      <!-- 1. OVERVIEW TAB -->
+      <section id="adm-tab-overview" class="adm-panel flex flex-col gap-gutter-lg">
+        <header>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg">Platform Administration Overview</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-text-muted">Monitor platform health, employer verification queues, moderation, and certificate disputes.</p>
+        </header>
+
+        <!-- 8 Platform Statistics -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md">
+          <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-2xl p-gutter-md"><p class="font-label text-label-md text-light-muted dark:text-text-muted">Registered Candidates</p><p class="font-headline text-headline-md tabular-nums mt-1">14,820</p></div>
+          <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-2xl p-gutter-md"><p class="font-label text-label-md text-light-muted dark:text-text-muted">Total Employers</p><p class="font-headline text-headline-md tabular-nums mt-1">412</p></div>
+          <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-2xl p-gutter-md"><p class="font-label text-label-md text-light-muted dark:text-text-muted">Verified Employers</p><p class="font-headline text-headline-md tabular-nums text-light-on-success-tint dark:text-on-emerald-tint mt-1">368</p></div>
+          <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-2xl p-gutter-md"><p class="font-label text-label-md text-light-muted dark:text-text-muted">Pending Verifications</p><p class="font-headline text-headline-md tabular-nums text-light-on-violet-tint dark:text-on-violet-tint mt-1">14</p></div>
+          <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-2xl p-gutter-md"><p class="font-label text-label-md text-light-muted dark:text-text-muted">Active Internships</p><p class="font-headline text-headline-md tabular-nums mt-1">629</p></div>
+          <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-2xl p-gutter-md"><p class="font-label text-label-md text-light-muted dark:text-text-muted">Total Applications</p><p class="font-headline text-headline-md tabular-nums mt-1">38,490</p></div>
+          <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-2xl p-gutter-md"><p class="font-label text-label-md text-light-muted dark:text-text-muted">Reported Listings</p><p class="font-headline text-headline-md tabular-nums text-light-on-error-tint dark:text-on-crimson-tint mt-1">5</p></div>
+          <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-2xl p-gutter-md"><p class="font-label text-label-md text-light-muted dark:text-text-muted">Cert Disputes</p><p class="font-headline text-headline-md tabular-nums text-light-on-violet-tint dark:text-on-violet-tint mt-1">9</p></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <article class="lg:col-span-7 bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm">Platform Activity &amp; Registration Trends</h2>
+            <div class="grid grid-cols-7 gap-gutter-sm items-end h-32 pt-gutter-md">
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full rounded-lg bg-light-elevated dark:bg-bento-elevated h-[52%]"></div><span class="font-label text-label-md text-light-muted dark:text-text-muted">Mon</span></div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full rounded-lg bg-light-elevated dark:bg-bento-elevated h-[68%]"></div><span class="font-label text-label-md text-light-muted dark:text-text-muted">Tue</span></div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full rounded-lg bg-light-violet dark:bg-hyper-violet h-[88%]"></div><span class="font-label text-label-md text-light-muted dark:text-text-muted">Wed</span></div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full rounded-lg bg-light-elevated dark:bg-bento-elevated h-[74%]"></div><span class="font-label text-label-md text-light-muted dark:text-text-muted">Thu</span></div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full rounded-lg bg-light-primary dark:bg-electric-lime h-[95%]"></div><span class="font-label text-label-md text-light-muted dark:text-text-muted">Fri</span></div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full rounded-lg bg-light-elevated dark:bg-bento-elevated h-[45%]"></div><span class="font-label text-label-md text-light-muted dark:text-text-muted">Sat</span></div>
+              <div class="flex flex-col items-center gap-1 h-full justify-end"><div class="w-full rounded-lg bg-light-elevated dark:bg-bento-elevated h-[38%]"></div><span class="font-label text-label-md text-light-muted dark:text-text-muted">Sun</span></div>
+            </div>
+          </article>
+
+          <article class="lg:col-span-5 bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm">Pending Approvals &amp; Reports</h2>
+            <div class="p-3 rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border flex items-center justify-between">
+              <div><p class="font-label text-label-lg">PixelCraft Robotics</p><p class="font-body text-body-sm text-light-muted dark:text-text-muted">Employer Verification</p></div>
+              <button type="button" onclick="switchAdmTab(&#39;verification&#39;)" class="px-3 py-1 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime font-label text-label-md">Review</button>
+            </div>
+            <div class="p-3 rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border flex items-center justify-between">
+              <div><p class="font-label text-label-lg">Unpaid &#34;AI Training&#34; Listing</p><p class="font-body text-body-sm text-light-muted dark:text-text-muted">Flagged by 3 students</p></div>
+              <button type="button" onclick="switchAdmTab(&#39;moderation&#39;)" class="px-3 py-1 rounded-full bg-light-error-tint dark:bg-crimson-tint text-light-on-error-tint dark:text-on-crimson-tint font-label text-label-md">Inspect</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. CANDIDATES TAB -->
+      <section id="adm-tab-candidates" class="adm-panel hidden flex flex-col gap-gutter-lg">
+        <header><h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg">Candidate Directory</h1></header>
+        <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="p-3 rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border flex flex-wrap items-center justify-between gap-gutter-md">
+            <div><p class="font-label text-label-lg">Aarav Sharma · IIT Bombay (2026)</p><p class="font-body text-body-sm text-light-muted dark:text-text-muted">Status: Active · 0 Reports</p></div>
+            <button type="button" onclick="confirmAdminAction(&#39;Suspend candidate Aarav Sharma?&#39;)" class="px-3 py-1.5 rounded-full bg-light-error-tint dark:bg-crimson-tint text-light-on-error-tint dark:text-on-crimson-tint font-label text-label-md">Suspend Account</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. EMPLOYERS TAB -->
+      <section id="adm-tab-employers" class="adm-panel hidden flex flex-col gap-gutter-lg">
+        <header><h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg">Registered Employers</h1></header>
+        <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="p-3 rounded-2xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border flex flex-wrap items-center justify-between gap-gutter-md">
+            <div><p class="font-label text-label-lg">Sarvam AI Labs · sarvam.ai</p><p class="font-body text-body-sm text-light-muted dark:text-text-muted">Verified Employer · 4 Active Internships</p></div>
+            <button type="button" onclick="confirmAdminAction(&#39;Deactivate employer Sarvam AI Labs?&#39;)" class="px-3 py-1.5 rounded-full bg-light-error-tint dark:bg-crimson-tint text-light-on-error-tint dark:text-on-crimson-tint font-label text-label-md">Deactivate</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. EMPLOYER VERIFICATION TAB -->
+      <section id="adm-tab-verification" class="adm-panel hidden flex flex-col gap-gutter-lg">
+        <header><h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg">Employer Verification Queue</h1></header>
+        <article class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-title-lg">PixelCraft Robotics Pvt. Ltd.</h2>
+              <p class="font-body text-body-sm text-light-muted dark:text-text-muted">ops@pixelcraft.io · https://pixelcraft.io · Submitted Dec 10, 2026</p>
+              <p class="font-body text-body-sm text-light-muted dark:text-text-muted mt-1">Documents: MCA Incorporation PDF, Domain DNS TXT Match</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint font-label text-label-md">Pending Review</span>
+          </div>
+          <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm border-t border-light-border dark:border-bento-border">
+            <button type="button" onclick="confirmAdminAction(&#39;Approve PixelCraft Robotics as Verified Employer?&#39;)" class="px-gutter-md py-2 rounded-full bg-light-success-tint dark:bg-emerald-tint text-light-on-success-tint dark:text-on-emerald-tint font-label text-label-md">Approve</button>
+            <button type="button" onclick="confirmAdminAction(&#39;Request additional verification documents from PixelCraft Robotics?&#39;)" class="px-gutter-md py-2 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border font-label text-label-md">Request Additional Info</button>
+            <button type="button" onclick="confirmAdminAction(&#39;Reject PixelCraft Robotics verification?&#39;)" class="px-gutter-md py-2 rounded-full bg-light-error-tint dark:bg-crimson-tint text-light-on-error-tint dark:text-on-crimson-tint font-label text-label-md">Reject</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- 5. INTERNSHIP MODERATION TAB -->
+      <section id="adm-tab-moderation" class="adm-panel hidden flex flex-col gap-gutter-lg">
+        <header><h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg">Internship Moderation</h1></header>
+        <article class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between">
+            <div><h2 class="font-headline text-title-lg">AI Data Annotation Intern (Reported)</h2><p class="font-body text-body-sm text-light-muted dark:text-text-muted">Posted by QuickScale Media · Reason: Suspected registration fee in external link</p></div>
+            <span class="px-3 py-1 rounded-full bg-light-error-tint dark:bg-crimson-tint text-light-on-error-tint dark:text-on-crimson-tint font-label text-label-md">3 Reports</span>
+          </div>
+          <div class="flex gap-gutter-sm">
+            <button type="button" onclick="confirmAdminAction(&#39;Remove reported listing?&#39;)" class="px-gutter-md py-2 rounded-full bg-light-error-tint dark:bg-crimson-tint text-light-on-error-tint dark:text-on-crimson-tint font-label text-label-md">Remove Listing</button>
+            <button type="button" onclick="confirmAdminAction(&#39;Approve listing and dismiss reports?&#39;)" class="px-gutter-md py-2 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border font-label text-label-md">Approve Listing</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- 6. CERTIFICATE VERIFICATION TAB (Evidence-based review, no arbitrary manual Verify without evidence note) -->
+      <section id="adm-tab-certificates" class="adm-panel hidden flex flex-col gap-gutter-lg">
+        <header><h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg">Certificate Verification &amp; Disputes</h1></header>
+        <article class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between">
+            <div><h2 class="font-headline text-title-lg">Case #CERT-409 · NPTEL GPU Architectures</h2><p class="font-body text-body-sm text-light-muted dark:text-text-muted">Candidate: Aarav Sharma · Issuer: IIT Madras NPTEL · ID: NPTEL26-CS94</p></div>
+            <span class="px-3 py-1 rounded-full bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint font-label text-label-md">Evidence Review</span>
+          </div>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md">Investigation Evidence &amp; Decision Note (Required)</span>
+            <input id="cert-evidence-note" type="text" placeholder="Record issuer registry check, QR hash match, or discrepancy details..." class="px-3 py-2 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md">
+          </label>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" onclick="recordCertDecision(&#39;Verified&#39;)" class="px-gutter-md py-2 rounded-full bg-light-success-tint dark:bg-emerald-tint text-light-on-success-tint dark:text-on-emerald-tint font-label text-label-md">Record Verified Outcome</button>
+            <button type="button" onclick="recordCertDecision(&#39;Invalid&#39;)" class="px-gutter-md py-2 rounded-full bg-light-error-tint dark:bg-crimson-tint text-light-on-error-tint dark:text-on-crimson-tint font-label text-label-md">Mark Invalid</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- 7. REPORTS & ANALYTICS TAB -->
+      <section id="adm-tab-reports" class="adm-panel hidden flex flex-col gap-gutter-lg">
+        <header><h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg">Reports &amp; Analytics</h1></header>
+        <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div><p class="font-label text-label-md text-light-muted dark:text-text-muted">Verification Approval Rate</p><p class="font-headline text-headline-md tabular-nums mt-1">89.3%</p></div>
+          <div><p class="font-label text-label-md text-light-muted dark:text-text-muted">Avg. Moderation SLA</p><p class="font-headline text-headline-md tabular-nums mt-1">3.4 hrs</p></div>
+          <div><p class="font-label text-label-md text-light-muted dark:text-text-muted">Monthly Active Students</p><p class="font-headline text-headline-md tabular-nums mt-1">11,420</p></div>
+        </div>
+      </section>
+
+      <!-- 8. AUDIT LOGS TAB -->
+      <section id="adm-tab-audit" class="adm-panel hidden flex flex-col gap-gutter-lg">
+        <header><h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg">Audit Logs</h1></header>
+        <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead><tr class="border-b border-light-border dark:border-bento-border text-light-muted dark:text-text-muted"><th class="p-gutter-md font-label text-label-md">Action</th><th class="p-gutter-md font-label text-label-md">Admin</th><th class="p-gutter-md font-label text-label-md">Target</th><th class="p-gutter-md font-label text-label-md">Timestamp</th><th class="p-gutter-md font-label text-label-md">Outcome</th></tr></thead>
+              <tbody class="divide-y divide-light-border dark:divide-bento-border">
+                <tr><td class="p-gutter-md font-label text-label-md">EMPLOYER_VERIFIED</td><td class="p-gutter-md">admin.kiran@careersync.io</td><td class="p-gutter-md">Sarvam AI Labs</td><td class="p-gutter-md tabular-nums text-light-muted dark:text-text-muted">Dec 11, 2026 09:14</td><td class="p-gutter-md">Success</td></tr>
+                <tr><td class="p-gutter-md font-label text-label-md">CERT_VERIFIED</td><td class="p-gutter-md">admin.meera@careersync.io</td><td class="p-gutter-md">CRSA-89241-DL</td><td class="p-gutter-md tabular-nums text-light-muted dark:text-text-muted">Dec 10, 2026 17:40</td><td class="p-gutter-md">Success</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. ADMIN SETTINGS TAB -->
+      <section id="adm-tab-settings" class="adm-panel hidden flex flex-col gap-gutter-lg">
+        <header><h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg">Admin Settings</h1></header>
+        <div class="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex items-center justify-between">
+          <div><p class="font-headline text-title-md">Appearance</p><p class="font-body text-body-sm text-light-muted dark:text-text-muted">Switch between Dark Mode and Light Mode</p></div>
+          <button type="button" onclick="toggleTheme()" class="px-4 py-2 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border font-label text-label-md">Toggle Theme</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function initTheme() {
+      try {
+        if (localStorage.getItem('careersync-theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.getElementById('theme-icon').textContent = 'dark_mode';
+        }
+      } catch (e) {}
+    })();
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
+      try { localStorage.setItem('careersync-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    function switchAdmTab(tab) {
+      document.querySelectorAll('.adm-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('adm-tab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.adm-nav').forEach(b => {
+        b.className = 'adm-nav flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-transparent text-light-muted dark:text-text-muted hover:bg-light-elevated dark:hover:bg-bento-elevated transition duration-state-change shrink-0';
+      });
+      document.getElementById('adm-nav-' + tab).className = 'adm-nav flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-2xl bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime transition duration-state-change shrink-0';
+    }
+
+    function showAdmToast(msg) {
+      const t = document.getElementById('adm-toast');
+      document.getElementById('adm-toast-text').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function confirmAdminAction(msg) {
+      if (confirm(msg)) showAdmToast('Administrative decision logged');
+    }
+
+    function recordCertDecision(outcome) {
+      const note = document.getElementById('cert-evidence-note').value.trim();
+      if (!note) {
+        alert('Please record investigation evidence before submitting a verification outcome.');
+        return;
+      }
+      showAdmToast('Certificate case recorded as ' + outcome);
+    }
+  </script>
+
+
+</body></html>
