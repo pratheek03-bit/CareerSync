@@ -628,10 +628,8 @@ export function CandidateDashboardPage() {
 
       {activeTab === 'certificates' && (
         <CandidateCertificatesTab
-          certificates={workspace.certificates}
-          onUploadCertificate={handleUploadCertificate}
-          onToast={(message) => showToast(message)}
-        />
+  onToast={(message) => showToast(message)}
+/>
       )}
 
       {activeTab === 'resume' && (

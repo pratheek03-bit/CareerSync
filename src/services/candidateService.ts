@@ -86,13 +86,13 @@ type DbCandidateCourse = {
     | null;
 };
 
-type ActivityEvent = {
+type DbCandidateActivity = {
   id: string;
   title: string;
-  subtitle: string;
-  badgeText: string;
-  badgeTone: ActivityFeedItem['badgeTone'];
-  timestamp: string;
+  subtitle: string | null;
+  badge_text: string | null;
+  badge_tone: ActivityFeedItem['badgeTone'] | null;
+  created_at: string;
 };
 
 function calculateProfileCompletion(profile: {
@@ -231,13 +231,6 @@ function getLocalDateKey(value: Date): string {
   return `${year}-${month}-${day}`;
 }
 
-function formatActivityDate(value: string): string {
-  return new Date(value).toLocaleDateString('en-IN', {
-    day: 'numeric',
-    month: 'short',
-  });
-}
-
 function buildWeeklyActivity(
   applications: DbApplication[],
   candidateCourses: DbCandidateCourse[]
@@ -306,88 +299,6 @@ function buildWeeklyActivity(
   });
 }
 
-function buildActivityFeed(
-  applications: DbApplication[],
-  candidateCourses: DbCandidateCourse[]
-): ActivityFeedItem[] {
-  const events: ActivityEvent[] = [];
-
-  applications.forEach((application) => {
-    const internship = Array.isArray(application.internships)
-      ? application.internships[0]
-      : application.internships;
-    const role = internship?.title ?? 'Internship';
-    const company = internship?.company_name ?? 'Company';
-    const status = mapApplicationStatus(application.status);
-
-    const statusChanged =
-      new Date(application.updated_at).getTime() >
-      new Date(application.applied_at).getTime();
-
-    events.push({
-      id: `application-${application.id}`,
-      title: statusChanged
-        ? 'Application status updated'
-        : 'Internship application submitted',
-      subtitle: `${role} at ${company} · ${formatActivityDate(
-        statusChanged ? application.updated_at : application.applied_at
-      )}`,
-      badgeText: status,
-      badgeTone:
-        status === 'Selected' || status === 'Shortlisted'
-          ? 'success'
-          : status === 'Under Review' || status === 'Interview'
-            ? 'violet'
-            : 'neutral',
-      timestamp: statusChanged
-        ? application.updated_at
-        : application.applied_at,
-    });
-  });
-
-  candidateCourses.forEach((course) => {
-    const courseRelation = Array.isArray(course.courses)
-      ? course.courses[0]
-      : course.courses;
-    const courseTitle = courseRelation?.title ?? 'Course';
-    const isCompleted =
-      course.status.toLowerCase() === 'completed' ||
-      course.completed_at !== null ||
-      course.progress_percent >= 100;
-
-    if (course.completed_at || isCompleted) {
-      const timestamp = course.completed_at ?? course.updated_at;
-
-      events.push({
-        id: `course-completed-${course.id}`,
-        title: 'Course completed',
-        subtitle: `${courseTitle} · ${formatActivityDate(timestamp)}`,
-        badgeText: 'Completed',
-        badgeTone: 'success',
-        timestamp,
-      });
-    } else if (course.enrolled_at) {
-      events.push({
-        id: `course-enrolled-${course.id}`,
-        title: 'Course enrolled',
-        subtitle: `${courseTitle} · ${formatActivityDate(course.enrolled_at)}`,
-        badgeText: 'Enrolled',
-        badgeTone: 'violet',
-        timestamp: course.enrolled_at,
-      });
-    }
-  });
-
-  return events
-    .sort(
-      (first, second) =>
-        new Date(second.timestamp).getTime() -
-        new Date(first.timestamp).getTime()
-    )
-    .slice(0, 8)
-    .map(({ timestamp: _timestamp, ...item }) => item);
-}
-
 export const candidateService = {
   
 async getWorkspace(): Promise<CandidateWorkspacePayload> {
@@ -436,6 +347,7 @@ async getWorkspace(): Promise<CandidateWorkspacePayload> {
     { data: internshipRows, error: internshipError },
     { data: applicationRows, error: applicationError },
     { data: candidateCourseRows, error: candidateCourseError },
+    { data: activityRows, error: activityError },
     courses,
   ] = await Promise.all([
     supabase
@@ -474,6 +386,13 @@ async getWorkspace(): Promise<CandidateWorkspacePayload> {
       )
       .eq('candidate_id', user.id),
 
+    supabase
+      .from('candidate_activity')
+      .select('id, title, subtitle, badge_text, badge_tone, created_at')
+      .eq('candidate_id', user.id)
+      .order('created_at', { ascending: false })
+      .limit(8),
+
     courseService.getCourses(),
   ]);
 
@@ -499,8 +418,23 @@ async getWorkspace(): Promise<CandidateWorkspacePayload> {
     );
   }
 
+  if (activityError) {
+    throw new Error(
+      `Unable to load candidate activity: ${activityError.message}`
+    );
+  }
+
   const dbApplications = (applicationRows ?? []) as unknown as DbApplication[];
   const dbCandidateCourses = (candidateCourseRows ?? []) as unknown as DbCandidateCourse[];
+  const dbActivityRows = (activityRows ?? []) as unknown as DbCandidateActivity[];
+
+  const activityFeed: ActivityFeedItem[] = dbActivityRows.map((row) => ({
+    id: row.id,
+    title: row.title,
+    subtitle: row.subtitle ?? '',
+    badgeText: row.badge_text ?? '',
+    badgeTone: row.badge_tone ?? 'neutral',
+  }));
 
   const applications = dbApplications.map(mapApplication);
 
@@ -544,10 +478,7 @@ async getWorkspace(): Promise<CandidateWorkspacePayload> {
       dbApplications,
       dbCandidateCourses
     ),
-    activityFeed: buildActivityFeed(
-      dbApplications,
-      dbCandidateCourses
-    ),
+    activityFeed,
     stats: calculateCandidateStats(
       applications,
       dbCandidateCourses

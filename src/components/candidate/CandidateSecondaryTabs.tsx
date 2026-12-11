@@ -1,5 +1,13 @@
 import { useState } from 'react';
-import { Upload } from 'lucide-react';
+import {
+  Upload,
+  ImagePlus,
+  ScanQrCode,
+  BadgeCheck,
+  AlertCircle,
+  Loader2,
+} from 'lucide-react';
+import jsQR from 'jsqr';
 import { ConfirmDialog } from '../common/ConfirmDialog';
 import { Modal } from '../common/Modal';
 import { ThemeToggle } from '../common/ThemeToggle';
@@ -76,163 +84,197 @@ export function CandidateApplicationsTab({
   );
 }
 
+
 export function CandidateCertificatesTab({
-  certificates,
-  onUploadCertificate,
   onToast,
 }: {
-  certificates: Certificate[];
-  onUploadCertificate: (title: string, issuer: string, platform: string) => void;
   onToast: (message: string) => void;
 }) {
-  const [uploadOpen, setUploadOpen] = useState(false);
-  const [title, setTitle] = useState('');
-  const [issuer, setIssuer] = useState('');
-  const [platform, setPlatform] = useState('Coursera');
+  const [preview, setPreview] = useState<string | null>(null);
+  const [qrResult, setQrResult] = useState<string | null>(null);
+  const [isScanning, setIsScanning] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleImageUpload = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = event.target.files?.[0];
+
+    if (!file) return;
+
+    setError('');
+    setQrResult(null);
+    setPreview(null);
+
+    if (!['image/jpeg', 'image/png'].includes(file.type)) {
+      setError('Please upload a JPG or PNG image.');
+      event.target.value = '';
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      setError('Image must be smaller than 10 MB.');
+      event.target.value = '';
+      return;
+    }
+
+    setIsScanning(true);
+
+    const imageUrl = URL.createObjectURL(file);
+    setPreview(imageUrl);
+
+    try {
+      const image = await createImageBitmap(file);
+
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d');
+
+      if (!context) {
+        throw new Error('Unable to process this image.');
+      }
+
+      canvas.width = image.width;
+      canvas.height = image.height;
+
+      context.drawImage(image, 0, 0);
+
+      const imageData = context.getImageData(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      const code = jsQR(
+        imageData.data,
+        imageData.width,
+        imageData.height,
+        { inversionAttempts: 'attemptBoth' }
+      );
+
+      image.close();
+
+      if (!code) {
+        setError('No QR code detected. Upload a clearer certificate image.');
+        return;
+      }
+
+      setQrResult(code.data);
+      onToast('QR code detected successfully.');
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to scan this certificate.'
+      );
+    } finally {
+      setIsScanning(false);
+    }
+  };
+
+  const resetUpload = () => {
+    if (preview) URL.revokeObjectURL(preview);
+
+    setPreview(null);
+    setQrResult(null);
+    setError('');
+  };
 
   return (
     <section className="flex flex-col gap-gutter-lg">
-      <header className="flex flex-wrap items-center justify-between gap-gutter-md">
-        <div>
-          <h1 className="font-headline text-headline-lg text-light-on-surface dark:text-on-obsidian">
-            My Certificates
-          </h1>
-          <p className="font-body text-body-md text-light-muted dark:text-text-muted">
-            Upload credentials (PDF, PNG, JPG). Uploaded files undergo issuer &amp; ID verification
-            before receiving Verified status.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setUploadOpen(true)}
-          className="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime font-label text-label-lg hover:opacity-90 transition duration-state-change"
-        >
-          <Upload className="w-[18px] h-[18px]" aria-hidden="true" />
-          <span>Upload Certificate</span>
-        </button>
+      <header>
+        <h1 className="font-headline text-headline-lg text-light-on-surface dark:text-on-obsidian">
+          Certificate Verification
+        </h1>
+        <p className="font-body text-body-md text-light-muted dark:text-text-muted">
+          Upload your certificate image to scan its QR code and verify its credentials.
+        </p>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
-        {certificates.map((cert) => (
-          <article
-            key={cert.id}
-            className="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg flex flex-col gap-gutter-md"
-          >
-            <header className="flex items-start justify-between gap-gutter-sm">
-              <div>
-                <p className="font-label text-label-md text-light-muted dark:text-text-muted">
-                  {cert.issuer} · {cert.platform}
-                </p>
-                <h2 className="font-headline text-title-lg text-light-on-card dark:text-on-bento-card">
-                  {cert.title}
-                </h2>
-              </div>
-              <span
-                className={`font-label text-label-md px-3 py-1 rounded-full whitespace-nowrap shrink-0 ${
-                  cert.status === 'Verified'
-                    ? 'bg-light-success-tint dark:bg-emerald-tint text-light-on-success-tint dark:text-on-emerald-tint'
-                    : 'bg-light-violet-tint dark:bg-violet-tint text-light-on-violet-tint dark:text-on-violet-tint'
-                }`}
-              >
-                {cert.status}
-              </span>
-            </header>
-            <p className="font-body text-body-sm text-light-muted dark:text-text-muted tabular-nums">
-              ID: {cert.credentialId} · {cert.dateLabel} · {cert.verificationNote}
-            </p>
-            <div className="flex gap-gutter-sm pt-gutter-sm border-t border-light-border dark:border-bento-border">
-              {cert.status === 'Verified' ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => onToast('Verification report downloaded')}
-                    className="px-3 py-1.5 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border font-label text-label-md"
-                  >
-                    Download Report
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onToast('Shareable verification link copied')}
-                    className="px-3 py-1.5 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border font-label text-label-md"
-                  >
-                    Share Link
-                  </button>
-                </>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => onToast('Certificate preview opened')}
-                  className="px-3 py-1.5 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border font-label text-label-md"
-                >
-                  Preview File
-                </button>
-              )}
-            </div>
-          </article>
-        ))}
-      </div>
+      <div className="max-w-2xl w-full mx-auto bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-xl flex flex-col items-center gap-gutter-lg">
+        {!preview ? (
+          <label className="w-full min-h-64 border-2 border-dashed border-light-border dark:border-bento-border rounded-2xl flex flex-col items-center justify-center gap-gutter-md cursor-pointer hover:border-light-primary dark:hover:border-electric-lime transition p-gutter-lg">
+            <ImagePlus className="w-12 h-12 text-light-muted dark:text-text-muted" />
 
-      <Modal
-        open={uploadOpen}
-        onClose={() => setUploadOpen(false)}
-        title="Upload Certificate Credential"
-        subtitle="Uploaded certificates enter Review Required status until issuer verification completes."
-      >
-        <div className="flex flex-col gap-gutter-sm">
-          <label className="flex flex-col gap-1">
-            <span className="font-label text-label-md">Course / Certificate Title</span>
+            <div className="text-center">
+              <p className="font-headline text-title-lg">
+                Upload Certificate
+              </p>
+              <p className="font-body text-body-sm text-light-muted dark:text-text-muted mt-1">
+                Choose a JPG or PNG image from your device
+              </p>
+            </div>
+
+            <span className="px-gutter-lg py-2 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime font-label text-label-md">
+              Choose Image
+            </span>
+
             <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Distributed Systems Specialization"
-              className="px-3 py-2 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md"
+              type="file"
+              accept="image/jpeg,image/png"
+              onChange={handleImageUpload}
+              className="hidden"
             />
           </label>
-          <label className="flex flex-col gap-1">
-            <span className="font-label text-label-md">Issuing Institution</span>
-            <input
-              type="text"
-              value={issuer}
-              onChange={(e) => setIssuer(e.target.value)}
-              placeholder="e.g. Stanford Online"
-              className="px-3 py-2 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md"
-            />
-          </label>
-          <label className="flex flex-col gap-1">
-            <span className="font-label text-label-md">Platform</span>
-            <select
-              value={platform}
-              onChange={(e) => setPlatform(e.target.value)}
-              className="px-3 py-2 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md"
+        ) : (
+          <>
+            <div className="w-full rounded-2xl overflow-hidden border border-light-border dark:border-bento-border">
+              <img
+                src={preview}
+                alt="Uploaded certificate"
+                className="w-full max-h-[420px] object-contain bg-black"
+              />
+            </div>
+
+            {isScanning && (
+              <div className="flex items-center gap-2 text-light-muted dark:text-text-muted">
+                <Loader2 className="w-5 h-5 animate-spin" />
+                <span className="font-label text-label-md">
+                  Scanning certificate QR code...
+                </span>
+              </div>
+            )}
+
+            {error && (
+              <div className="w-full flex items-start gap-2 p-3 rounded-xl bg-light-error-tint dark:bg-crimson-tint text-light-on-error-tint dark:text-on-crimson-tint">
+                <AlertCircle className="w-5 h-5 shrink-0" />
+                <p className="font-body text-body-sm">{error}</p>
+              </div>
+            )}
+
+            {qrResult && (
+              <div className="w-full flex flex-col gap-gutter-sm p-gutter-md rounded-2xl border border-light-border dark:border-bento-border">
+                <div className="flex items-center gap-2">
+                  <ScanQrCode className="w-5 h-5" />
+                  <p className="font-headline text-title-md">
+                    QR Code Detected
+                  </p>
+                </div>
+
+                <p className="font-body text-body-sm text-light-muted dark:text-text-muted break-all">
+                  {qrResult}
+                </p>
+
+                <p className="font-body text-body-sm text-light-muted dark:text-text-muted">
+                  QR detected. Issuer verification has not yet been performed.
+                </p>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={resetUpload}
+              className="px-gutter-lg py-2.5 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border font-label text-label-md"
             >
-              <option>Coursera</option>
-              <option>NPTEL</option>
-              <option>edX</option>
-              <option>freeCodeCamp</option>
-            </select>
-          </label>
-          <button
-            type="button"
-            onClick={() => {
-              onUploadCertificate(
-                title || 'Distributed Systems Specialization',
-                issuer || 'Stanford Online',
-                platform
-              );
-              setTitle('');
-              setIssuer('');
-              setUploadOpen(false);
-            }}
-            className="mt-2 w-full py-2.5 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime font-label text-label-lg"
-          >
-            Submit for Verification
-          </button>
-        </div>
-      </Modal>
+              Upload Another Certificate
+            </button>
+          </>
+        )}
+      </div>
     </section>
   );
 }
+
 
 export function CandidateResumeTab({
   resume,
