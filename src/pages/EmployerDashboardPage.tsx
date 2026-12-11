@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   BadgeCheck,
@@ -12,6 +13,7 @@ import {
   Star,
   Users,
 } from 'lucide-react';
+
 import { SidebarLayout, SidebarNavItem } from '../components/common/SidebarLayout';
 import {
   EmployerApplicantsTab,
@@ -23,7 +25,10 @@ import {
 } from '../components/employer/EmployerTabs';
 import { useToast } from '../context/ToastContext';
 import { useAuth } from '../hooks/useAuth';
-import { employerService, EmployerWorkspacePayload } from '../services/employerService';
+import {
+  employerService,
+  EmployerWorkspacePayload,
+} from '../services/employerService';
 import {
   ApplicantQueueStatus,
   EmployerInternship,
@@ -42,7 +47,7 @@ const NAV_ITEMS: SidebarNavItem<EmployerTabId>[] = [
   { id: 'settings', label: 'Settings', icon: Settings },
 ];
 
-const VALID_TABS = new Set<EmployerTabId>(NAV_ITEMS.map((i) => i.id));
+const VALID_TABS = new Set<EmployerTabId>(NAV_ITEMS.map((item) => item.id));
 
 export function EmployerDashboardPage() {
   const { tab } = useParams<{ tab?: string }>();
@@ -51,13 +56,38 @@ export function EmployerDashboardPage() {
   const { logout } = useAuth();
 
   const activeTab: EmployerTabId =
-    tab && VALID_TABS.has(tab as EmployerTabId) ? (tab as EmployerTabId) : 'overview';
+    tab && VALID_TABS.has(tab as EmployerTabId)
+      ? (tab as EmployerTabId)
+      : 'overview';
 
-  const [workspace, setWorkspace] = useState<EmployerWorkspacePayload | null>(null);
+  const [workspace, setWorkspace] =
+    useState<EmployerWorkspacePayload | null>(null);
+
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  const loadWorkspace = useCallback(async () => {
+    setIsLoading(true);
+    setLoadError(null);
+
+    try {
+      const data = await employerService.getWorkspace();
+      setWorkspace(data);
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : 'Unable to load employer workspace.';
+
+      setLoadError(message);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    employerService.getWorkspace().then(setWorkspace);
-  }, []);
+    void loadWorkspace();
+  }, [loadWorkspace]);
 
   const handleSelectTab = (nextTab: EmployerTabId) => {
     if (nextTab === 'overview') {
@@ -67,7 +97,7 @@ export function EmployerDashboardPage() {
     }
   };
 
-  if (!workspace) {
+  if (isLoading) {
     return (
       <div className="min-h-screen bg-light-surface dark:bg-obsidian flex items-center justify-center">
         <p className="font-body text-body-md text-light-muted dark:text-text-muted">
@@ -77,108 +107,106 @@ export function EmployerDashboardPage() {
     );
   }
 
-  const handleCloseOrDelete = (target: EmployerInternship) => {
-    setWorkspace((prev) => {
-      if (!prev) return prev;
+  if (loadError || !workspace) {
+    return (
+      <div className="min-h-screen bg-light-surface dark:bg-obsidian flex flex-col items-center justify-center gap-4 px-6">
+        <p className="font-body text-body-md text-light-muted dark:text-text-muted text-center">
+          {loadError || 'Unable to load employer workspace.'}
+        </p>
+
+        <button
+          type="button"
+          onClick={() => void loadWorkspace()}
+          className="px-5 py-2 rounded-full bg-lime-400 text-black font-label text-label-md hover:opacity-90 transition"
+        >
+          Try Again
+        </button>
+      </div>
+    );
+  }
+
+  const handleCloseOrDelete = async (target: EmployerInternship) => {
+    try {
       if (target.status === 'Draft') {
-        return {
-          ...prev,
-          internships: prev.internships.filter((i) => i.id !== target.id),
-        };
+        await employerService.deleteDraft(target.id);
+        showToast('Draft deleted');
+      } else {
+        await employerService.closeInternship(target.id);
+        showToast('Internship listing closed');
       }
-      return {
-        ...prev,
-        internships: prev.internships.map((i) =>
-          i.id === target.id ? { ...i, status: 'Closed' } : i
-        ),
-        stats: {
-          ...prev.stats,
-          activeInternships: Math.max(0, prev.stats.activeInternships - 1),
-        },
-      };
-    });
-    showToast(target.status === 'Draft' ? 'Draft deleted' : 'Listing closed');
+
+      await loadWorkspace();
+    } catch (error) {
+      showToast(
+        error instanceof Error
+          ? error.message
+          : 'Unable to update internship.'
+      );
+    }
   };
 
   const handlePublishListing = async (
     payload: Omit<EmployerInternship, 'id' | 'applicantsCount' | 'status'>,
     status: ListingStatus
   ) => {
-    const created = await employerService.publishInternship(payload, status);
-    setWorkspace((prev) => {
-      if (!prev) return prev;
-      return {
-        ...prev,
-        internships: [created, ...prev.internships],
-        stats:
-          status === 'Active'
-            ? { ...prev.stats, activeInternships: prev.stats.activeInternships + 1 }
-            : prev.stats,
-      };
-    });
-    showToast(status === 'Active' ? 'Internship published live' : 'Listing saved as draft');
+    try {
+      await employerService.publishInternship(payload, status);
+
+      showToast(
+        status === 'Active'
+          ? 'Internship published successfully'
+          : 'Listing saved as draft'
+      );
+
+      await loadWorkspace();
+    } catch (error) {
+      showToast(
+        error instanceof Error
+          ? error.message
+          : 'Unable to publish internship.'
+      );
+    }
   };
 
   const handleApplicantDecision = async (
     applicantId: string,
     decision: ApplicantQueueStatus
   ) => {
-    await employerService.updateApplicantDecision(applicantId, decision);
-    setWorkspace((prev) => {
-      if (!prev) return prev;
-      const target = prev.applicants.find((a) => a.id === applicantId);
-      const nextShortlisted =
-        decision === 'Shortlisted' &&
-        target &&
-        !prev.shortlisted.some((s) => s.candidateName === target.candidateName)
-          ? [
-              {
-                id: `short-${Date.now()}`,
-                candidateName: target.candidateName,
-                roleTitle: target.appliedRole,
-                shortlistedDate: 'Dec 11, 2026',
-                interviewStage: 'Technical Round 1',
-                interviewScheduled: false,
-              },
-              ...prev.shortlisted,
-            ]
-          : prev.shortlisted;
+    try {
+      await employerService.updateApplicantDecision(applicantId, decision);
 
-      return {
-        ...prev,
-        applicants: prev.applicants.map((a) =>
-          a.id === applicantId ? { ...a, status: decision } : a
-        ),
-        shortlisted: nextShortlisted,
-        stats: {
-          ...prev.stats,
-          pendingReviews: Math.max(0, prev.stats.pendingReviews - 1),
-          shortlisted:
-            decision === 'Shortlisted' ? prev.stats.shortlisted + 1 : prev.stats.shortlisted,
-        },
-      };
-    });
-    showToast(`Candidate marked as ${decision}`);
+      showToast(`Candidate marked as ${decision}`);
+
+      await loadWorkspace();
+    } catch (error) {
+      showToast(
+        error instanceof Error
+          ? error.message
+          : 'Unable to update applicant status.'
+      );
+    }
   };
 
-  const handleScheduleInterview = (shortlistId: string) => {
-    setWorkspace((prev) =>
-      prev
-        ? {
-            ...prev,
-            shortlisted: prev.shortlisted.map((s) =>
-              s.id === shortlistId ? { ...s, interviewScheduled: true } : s
-            ),
-          }
-        : prev
-    );
-    showToast('Interview invite link opened');
+  const handleScheduleInterview = (_shortlistId: string) => {
+    showToast('Interview scheduling is not connected yet.');
   };
 
   const handleSaveCompany = async (nextCompany: EmployerProfile) => {
-    const saved = await employerService.saveCompanyProfile(nextCompany);
-    setWorkspace((prev) => (prev ? { ...prev, profile: saved } : prev));
-    showToast('Company profile saved');
+    try {
+      const saved = await employerService.saveCompanyProfile(nextCompany);
+
+      setWorkspace((prev) =>
+        prev ? { ...prev, profile: saved } : prev
+      );
+
+      showToast('Company profile saved');
+    } catch (error) {
+      showToast(
+        error instanceof Error
+          ? error.message
+          : 'Unable to save company profile.'
+      );
+    }
   };
 
   return (
@@ -192,19 +220,37 @@ export function EmployerDashboardPage() {
           <p className="font-label text-label-lg text-light-on-card dark:text-on-bento-card truncate">
             {workspace.profile.companyName}
           </p>
+
           <p className="font-body text-body-sm text-light-muted dark:text-text-muted truncate">
             Employer Hub · /employer/dashboard
           </p>
-          <span className="inline-flex items-center gap-1 self-start mt-1 px-2.5 py-1 rounded-full bg-light-success-tint dark:bg-emerald-tint text-light-on-success-tint dark:text-on-emerald-tint font-label text-label-md">
+
+          <span
+            className={`inline-flex items-center gap-1 self-start mt-1 px-2.5 py-1 rounded-full font-label text-label-md ${
+              workspace.profile.verified
+                ? 'bg-light-success-tint dark:bg-emerald-tint text-light-on-success-tint dark:text-on-emerald-tint'
+                : 'bg-light-card dark:bg-bento-card text-light-muted dark:text-text-muted border border-light-border dark:border-bento-border'
+            }`}
+          >
             <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Verified Employer</span>
+            <span>
+              {workspace.profile.verified
+                ? 'Verified Employer'
+                : 'Verification Pending'}
+            </span>
           </span>
+
           <button
             type="button"
             onClick={async () => {
-              await logout();
-              showToast('Signed out successfully');
-              navigate('/auth', { replace: true });
+              const result = await logout();
+
+              if (result.ok) {
+                showToast('Signed out successfully');
+                navigate('/auth', { replace: true });
+              } else {
+                showToast(result.error || 'Unable to sign out.');
+              }
             }}
             className="w-full mt-2 inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border text-light-muted dark:text-text-muted hover:text-light-on-card dark:hover:text-on-bento-card font-label text-label-md transition duration-state-change"
           >
@@ -222,6 +268,7 @@ export function EmployerDashboardPage() {
           onNavigateTab={handleSelectTab}
         />
       )}
+
       {activeTab === 'internships' && (
         <EmployerInternshipsTab
           internships={workspace.internships}
@@ -229,13 +276,18 @@ export function EmployerDashboardPage() {
           onCloseOrDelete={handleCloseOrDelete}
         />
       )}
-      {activeTab === 'publish' && <EmployerPublishTab onSubmitListing={handlePublishListing} />}
+
+      {activeTab === 'publish' && (
+        <EmployerPublishTab onSubmitListing={handlePublishListing} />
+      )}
+
       {activeTab === 'applicants' && (
         <EmployerApplicantsTab
           applicants={workspace.applicants}
           onDecision={handleApplicantDecision}
         />
       )}
+
       {(activeTab === 'shortlisted' ||
         activeTab === 'company' ||
         activeTab === 'notifications' ||

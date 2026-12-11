@@ -259,17 +259,31 @@ export function EmployerPublishTab({
   const [title, setTitle] = useState('AI Agent Runtime Intern');
   const [targetBranch, setTargetBranch] = useState('AI/ML');
   const [stipend, setStipend] = useState('₹70,000/mo');
-  const [durationAndMode, setDurationAndMode] = useState('6 Months · Hybrid (Bengaluru)');
-  const [openingsAndGradYear, setOpeningsAndGradYear] = useState('3 Openings · 2026 / 2027');
-  const [deadline, setDeadline] = useState('Jan 15, 2027');
+  const [durationAndMode, setDurationAndMode] = useState(
+    '6 Months · Hybrid (Bengaluru)'
+  );
+  const [openingsAndGradYear, setOpeningsAndGradYear] = useState(
+    '3 Openings · 2026 / 2027'
+  );
+  const [deadline, setDeadline] = useState('2027-01-15');
+
   const [requiredSkills, setRequiredSkills] = useState<string[]>([
     'Python',
     'PyTorch',
     'FastAPI',
   ]);
+
   const [description, setDescription] = useState(
     'Build low-latency tool-calling pipelines, evaluate multi-step agent reliability, and collaborate with core inference researchers. Includes PPO opportunity and GPU cluster credits.'
   );
+
+  // Use the local date rather than UTC to avoid timezone-related date errors.
+  const today = new Date();
+  const minDeadline = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, '0'),
+    String(today.getDate()).padStart(2, '0'),
+  ].join('-');
 
   const buildPayload = () => ({
     title,
@@ -287,12 +301,16 @@ export function EmployerPublishTab({
     onSubmitListing(buildPayload(), 'Active');
   };
 
+  const inputClass =
+    'w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md';
+
   return (
     <section className="flex flex-col gap-gutter-lg">
       <header>
         <p className="font-label text-label-md text-light-on-lime-tint dark:text-on-lime-tint">
           Create Listing
         </p>
+
         <h1 className="font-headline text-headline-lg text-light-on-surface dark:text-on-obsidian">
           Publish Internship Requirement
         </h1>
@@ -302,6 +320,7 @@ export function EmployerPublishTab({
         onSubmit={handlePublish}
         className="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-md"
       >
+        {/* Role Title */}
         <label className="flex flex-col gap-gutter-xs">
           <span className="font-label text-label-md">Role Title</span>
           <input
@@ -309,10 +328,11 @@ export function EmployerPublishTab({
             required
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md"
+            className={inputClass}
           />
         </label>
 
+        {/* Target Branch */}
         <label className="flex flex-col gap-gutter-xs">
           <span className="font-label text-label-md">Target Branch</span>
           <input
@@ -320,55 +340,75 @@ export function EmployerPublishTab({
             value={targetBranch}
             onChange={(e) => setTargetBranch(e.target.value)}
             placeholder="e.g. AI/ML, Software, Embedded"
-            className="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md"
+            className={inputClass}
           />
         </label>
 
+        {/* Stipend */}
         <label className="flex flex-col gap-gutter-xs">
           <span className="font-label text-label-md">Stipend</span>
           <input
             type="text"
             value={stipend}
             onChange={(e) => setStipend(e.target.value)}
-            className="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md tabular-nums"
+            placeholder="e.g. ₹25,000/month"
+            className={`${inputClass} tabular-nums`}
           />
         </label>
 
+        {/* Duration and Work Mode */}
         <label className="flex flex-col gap-gutter-xs">
-          <span className="font-label text-label-md">Duration &amp; Work Mode</span>
+          <span className="font-label text-label-md">
+            Duration &amp; Work Mode
+          </span>
           <input
             type="text"
             value={durationAndMode}
             onChange={(e) => setDurationAndMode(e.target.value)}
-            className="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md"
+            placeholder="e.g. 6 Months · Remote"
+            className={inputClass}
           />
         </label>
 
+        {/* Openings and Graduation Year */}
         <label className="flex flex-col gap-gutter-xs">
-          <span className="font-label text-label-md">Openings &amp; Graduation Year</span>
+          <span className="font-label text-label-md">
+            Openings &amp; Graduation Year
+          </span>
           <input
             type="text"
             value={openingsAndGradYear}
             onChange={(e) => setOpeningsAndGradYear(e.target.value)}
-            className="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md"
+            placeholder="e.g. 3 Openings · 2026 / 2027"
+            className={inputClass}
           />
         </label>
 
+        {/* Application Deadline */}
         <label className="flex flex-col gap-gutter-xs">
-          <span className="font-label text-label-md">Application Deadline</span>
+          <span className="font-label text-label-md">
+            Application Deadline
+          </span>
           <input
-            type="text"
+            type="date"
+            required
+            min={minDeadline}
             value={deadline}
             onChange={(e) => setDeadline(e.target.value)}
-            className="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md tabular-nums"
+            className={`${inputClass} tabular-nums`}
           />
         </label>
 
+        {/* Required Skills */}
         <div className="flex flex-col gap-gutter-xs md:col-span-2">
           <span className="font-label text-label-md">Required Skills</span>
-          <SkillChipsInput skills={requiredSkills} onChange={setRequiredSkills} />
+          <SkillChipsInput
+            skills={requiredSkills}
+            onChange={setRequiredSkills}
+          />
         </div>
 
+        {/* Description */}
         <label className="flex flex-col gap-gutter-xs md:col-span-2">
           <span className="font-label text-label-md">
             Description, Responsibilities &amp; Benefits
@@ -377,10 +417,11 @@ export function EmployerPublishTab({
             rows={3}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full px-gutter-md py-2.5 rounded-xl bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border text-body-md"
+            className={inputClass}
           />
         </label>
 
+        {/* Actions */}
         <div className="md:col-span-2 flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-border dark:border-bento-border">
           <button
             type="button"
@@ -389,6 +430,7 @@ export function EmployerPublishTab({
           >
             Save as Draft
           </button>
+
           <button
             type="submit"
             className="px-gutter-lg py-2.5 rounded-full bg-light-primary dark:bg-electric-lime text-light-on-primary dark:text-on-electric-lime font-label text-label-lg"
@@ -400,6 +442,7 @@ export function EmployerPublishTab({
     </section>
   );
 }
+
 
 export function EmployerApplicantsTab({
   applicants,
