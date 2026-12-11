@@ -3,11 +3,11 @@ CareerSync
  A direct student-to-engineering-team network: AI-powered courses and career roadmaps, one-click internship applications, employer hiring hubs, and platform administration, all in one role-based web app.
 
 
-## Table of Contents
+## Table of Contents 
 
 1. [Overview](#overview)
 2. [Features](#features)
-3. [How It Works (Flow)](#how-it-works-flow
+3. [How It Works (Flow)](#how-it-works-flow)
 4. [Tech Stack](#tech-stack)
 5. [Architecture](#architecture)
 6. [Project Structure](#project-structure)
