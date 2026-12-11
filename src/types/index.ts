@@ -12,7 +12,11 @@ export type EngineeringBranch =
 export type InternshipBranch = 'All' | 'Software' | 'AI/ML' | 'Embedded' | 'Core';
 export type WorkMode = 'Remote' | 'Hybrid' | 'On-site';
 
-export type CourseStatus = 'Enrolled' | 'Saved' | 'Completed';
+export type CourseStatus =
+  | 'Available'
+  | 'Enrolled'
+  | 'Saved'
+  | 'Completed';
 export type CourseDifficulty = 'Beginner' | 'Intermediate' | 'Advanced';
 export type CourseProvider = 'Coursera' | 'NPTEL' | 'edX' | 'freeCodeCamp';
 

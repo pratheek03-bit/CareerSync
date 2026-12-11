@@ -1,4 +1,3 @@
-
 import { supabase } from '../lib/supabase';
 import {
   ActivityBarPoint,
@@ -102,24 +101,36 @@ function formatDate(date: string): string {
   });
 }
 
+
 function parseStipend(value: string): {
   amount: number | null;
   currency: string;
   period: string;
 } {
-  const amount = Number(value.replace(/[^\d.]/g, ''));
-  const period = value.toLowerCase();
+  const normalized = value.trim().toLowerCase();
+
+  const numericValue = normalized
+    .replace(/,/g, '')
+    .match(/\d+(?:\.\d+)?/)?.[0];
+
+  const amount = numericValue ? Number(numericValue) : null;
+
+  const period = normalized.includes('/wk') ||
+    normalized.includes('weekly')
+    ? 'weekly'
+    : normalized.includes('/hr') ||
+      normalized.includes('hourly')
+      ? 'hourly'
+      : normalized.includes('one-time')
+        ? 'one_time'
+        : 'monthly';
 
   return {
-    amount: Number.isFinite(amount) && amount > 0 ? amount : null,
-    currency: 'INR',
-    period: period.includes('/wk')
-      ? 'weekly'
-      : period.includes('/hr')
-        ? 'hourly'
-        : period.includes('one-time')
-          ? 'one_time'
-          : 'monthly',
+    amount: amount !== null && Number.isFinite(amount) && amount > 0
+      ? amount
+      : null,
+    currency: normalized.includes('$') ? 'USD' : 'INR',
+    period,
   };
 }
 
@@ -128,18 +139,24 @@ function parseDuration(value: string): {
   workMode: string;
   location: string;
 } {
-  const months = Number(value.match(/(\d+)\s*months?/i)?.[1] ?? 1);
+  const normalized = value.trim().toLowerCase();
 
-  const workMode = value.includes('Remote')
+  const months = Number(
+    normalized.match(/(\d+)\s*months?/i)?.[1] ?? 1
+  );
+
+  const workMode = normalized.includes('remote')
     ? 'Remote'
-    : value.includes('On-site')
+    : normalized.includes('on-site') ||
+      normalized.includes('onsite')
       ? 'On-site'
       : 'Hybrid';
 
-  const location = value.match(/\((.*?)\)/)?.[1] ?? 'Not specified';
+  const location = value.match(/\((.*?)\)/)?.[1]?.trim() ??
+    (workMode === 'Remote' ? 'Remote' : 'Not specified');
 
   return {
-    months: Math.max(1, months),
+    months: Number.isFinite(months) ? Math.max(1, months) : 1,
     workMode,
     location,
   };
@@ -149,12 +166,19 @@ function parseOpenings(value: string): {
   openings: number;
   years: number[];
 } {
-  const openings = Number(value.match(/(\d+)\s*Openings?/i)?.[1] ?? 1);
-  const years = value.match(/\b20\d{2}\b/g)?.map(Number) ?? [];
+  const normalized = value.trim();
+
+  const parsedOpenings = Number(
+    normalized.match(/(\d+)\s*openings?/i)?.[1] ?? 1
+  );
+
+  const years = normalized.match(/\b20\d{2}\b/g)?.map(Number) ?? [];
 
   return {
-    openings: Math.max(1, openings),
-    years: [...new Set(years)],
+    openings: Number.isFinite(parsedOpenings)
+      ? Math.max(1, parsedOpenings)
+      : 1,
+    years: [...new Set(years)].sort((a, b) => a - b),
   };
 }
 
@@ -368,34 +392,113 @@ export const employerService = {
     const duration = parseDuration(payload.durationAndMode);
     const openings = parseOpenings(payload.openingsAndGradYear);
 
-    const deadline = new Date(payload.deadline);
-    if (Number.isNaN(deadline.getTime())) {
-      throw new Error('Please provide a valid internship deadline.');
+    // The date input supplies YYYY-MM-DD. Keep that exact date instead of
+    // converting it through a timezone-sensitive JavaScript Date.
+    const deadline = payload.deadline.trim();
+
+if (!/^\d{4}-\d{2}-\d{2}$/.test(deadline)) {
+  throw new Error('Please provide a valid application deadline.');
+}
+
+const parsedDeadline = new Date(`${deadline}T00:00:00`);
+
+if (Number.isNaN(parsedDeadline.getTime())) {
+  throw new Error('Please provide a valid application deadline.');
+}
+
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+if (parsedDeadline < today) {
+  throw new Error('Application deadline cannot be in the past.');
+}
+
+    const allowedBranches = ['Software', 'AI/ML', 'Embedded', 'Core'];
+    if (!allowedBranches.includes(payload.targetBranch)) {
+      throw new Error(
+        `Invalid target branch: "${payload.targetBranch}". Select Software, AI/ML, Embedded, or Core.`
+      );
     }
+
+    if (!payload.title.trim()) {
+      throw new Error('Internship role title is required.');
+    }
+
+    if (!duration.location.trim()) {
+      throw new Error('Please provide the internship location.');
+    }
+
+    if (!payload.description.trim()) {
+      throw new Error('Please provide an internship description.');
+    }
+
+    if (openings.years.length === 0) {
+      throw new Error(
+        'Enter at least one valid graduation year, for example: 2026, 2027.'
+      );
+    }
+
+    const insertPayload = {
+      employer_id: company.id,
+      title: payload.title.trim(),
+      branch: payload.targetBranch,
+      stipend_amount: stipend.amount,
+      stipend_currency: stipend.currency,
+      stipend_period: stipend.period,
+      duration_months: duration.months,
+      work_mode: duration.workMode,
+      location: duration.location,
+      openings: openings.openings,
+      eligible_graduation_years: openings.years,
+      deadline,
+      required_skills: payload.requiredSkills ?? [],
+      description: payload.description.trim(),
+      status: status === 'Active' ? 'active' : 'draft',
+    };
 
     const { data, error } = await client
       .from('internships')
-      .insert({
-        employer_id: company.id,
-        title: payload.title.trim(),
-        branch: payload.targetBranch,
-        stipend_amount: stipend.amount,
-        stipend_currency: stipend.currency,
-        stipend_period: stipend.period,
-        duration_months: duration.months,
-        work_mode: duration.workMode,
-        location: duration.location,
-        openings: openings.openings,
-        eligible_graduation_years: openings.years,
-        deadline: deadline.toISOString().slice(0, 10),
-        required_skills: payload.requiredSkills,
-        description: payload.description.trim(),
-        status: status === 'Active' ? 'active' : 'draft',
-      })
+      .insert(insertPayload)
       .select('*')
       .single();
 
-    if (error) throw error;
+    if (error) {
+      console.error('CAREERSYNC: internship insert failed', {
+        message: error.message,
+        details: error.details,
+        hint: error.hint,
+        code: error.code,
+        submittedFields: {
+          branch: insertPayload.branch,
+          stipend_currency: insertPayload.stipend_currency,
+          stipend_period: insertPayload.stipend_period,
+          duration_months: insertPayload.duration_months,
+          work_mode: insertPayload.work_mode,
+          location: insertPayload.location,
+          openings: insertPayload.openings,
+          eligible_graduation_years: insertPayload.eligible_graduation_years,
+          deadline: insertPayload.deadline,
+          status: insertPayload.status,
+        },
+      });
+
+      const errorParts = [
+        error.message,
+        error.details,
+        error.hint,
+        error.code ? `Database code: ${error.code}` : null,
+      ].filter(Boolean);
+
+      throw new Error(
+        errorParts.join(' | ') || 'Supabase rejected the internship listing.'
+      );
+    }
+
+    if (!data) {
+      throw new Error(
+        'Supabase accepted the request but returned no internship record.'
+      );
+    }
 
     return mapInternship(data as DbInternship);
   },

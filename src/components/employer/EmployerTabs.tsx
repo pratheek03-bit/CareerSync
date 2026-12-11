@@ -248,6 +248,8 @@ export function EmployerInternshipsTab({
   );
 }
 
+
+
 export function EmployerPublishTab({
   onSubmitListing,
 }: {
@@ -265,6 +267,15 @@ export function EmployerPublishTab({
   const [openingsAndGradYear, setOpeningsAndGradYear] = useState(
     '3 Openings · 2026 / 2027'
   );
+
+  // Generate a local YYYY-MM-DD date without timezone conversion.
+  const today = new Date();
+  const minDeadline = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, '0'),
+    String(today.getDate()).padStart(2, '0'),
+  ].join('-');
+
   const [deadline, setDeadline] = useState('2027-01-15');
 
   const [requiredSkills, setRequiredSkills] = useState<string[]>([
@@ -277,28 +288,35 @@ export function EmployerPublishTab({
     'Build low-latency tool-calling pipelines, evaluate multi-step agent reliability, and collaborate with core inference researchers. Includes PPO opportunity and GPU cluster credits.'
   );
 
-  // Use the local date rather than UTC to avoid timezone-related date errors.
-  const today = new Date();
-  const minDeadline = [
-    today.getFullYear(),
-    String(today.getMonth() + 1).padStart(2, '0'),
-    String(today.getDate()).padStart(2, '0'),
-  ].join('-');
-
   const buildPayload = () => ({
-    title,
-    targetBranch,
-    stipend,
-    durationAndMode,
-    openingsAndGradYear,
+    title: title.trim(),
+    targetBranch: targetBranch.trim(),
+    stipend: stipend.trim(),
+    durationAndMode: durationAndMode.trim(),
+    openingsAndGradYear: openingsAndGradYear.trim(),
     deadline,
     requiredSkills,
-    description,
+    description: description.trim(),
   });
 
   const handlePublish = (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!deadline || !/^\d{4}-\d{2}-\d{2}$/.test(deadline)) {
+      alert('Please select a valid application deadline.');
+      return;
+    }
+
+    if (deadline < minDeadline) {
+      alert('Application deadline cannot be in the past.');
+      return;
+    }
+
     onSubmitListing(buildPayload(), 'Active');
+  };
+
+  const handleSaveDraft = () => {
+    onSubmitListing(buildPayload(), 'Draft');
   };
 
   const inputClass =
@@ -320,7 +338,6 @@ export function EmployerPublishTab({
         onSubmit={handlePublish}
         className="bg-light-card dark:bg-bento-card border border-light-border dark:border-bento-border rounded-3xl p-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-md"
       >
-        {/* Role Title */}
         <label className="flex flex-col gap-gutter-xs">
           <span className="font-label text-label-md">Role Title</span>
           <input
@@ -329,62 +346,65 @@ export function EmployerPublishTab({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             className={inputClass}
+            placeholder="e.g. AI Engineer Intern"
           />
         </label>
 
-        {/* Target Branch */}
         <label className="flex flex-col gap-gutter-xs">
           <span className="font-label text-label-md">Target Branch</span>
-          <input
-            type="text"
+          <select
+            required
             value={targetBranch}
             onChange={(e) => setTargetBranch(e.target.value)}
-            placeholder="e.g. AI/ML, Software, Embedded"
             className={inputClass}
-          />
+          >
+            <option value="Software">Software</option>
+            <option value="AI/ML">AI/ML</option>
+            <option value="Embedded">Embedded</option>
+            <option value="Core">Core</option>
+          </select>
         </label>
 
-        {/* Stipend */}
         <label className="flex flex-col gap-gutter-xs">
           <span className="font-label text-label-md">Stipend</span>
           <input
             type="text"
+            required
             value={stipend}
             onChange={(e) => setStipend(e.target.value)}
-            placeholder="e.g. ₹25,000/month"
-            className={`${inputClass} tabular-nums`}
+            className={inputClass}
+            placeholder="₹70,000/mo"
           />
         </label>
 
-        {/* Duration and Work Mode */}
         <label className="flex flex-col gap-gutter-xs">
           <span className="font-label text-label-md">
             Duration &amp; Work Mode
           </span>
           <input
             type="text"
+            required
             value={durationAndMode}
             onChange={(e) => setDurationAndMode(e.target.value)}
-            placeholder="e.g. 6 Months · Remote"
             className={inputClass}
+            placeholder="6 Months · Hybrid (Bengaluru)"
           />
         </label>
 
-        {/* Openings and Graduation Year */}
         <label className="flex flex-col gap-gutter-xs">
           <span className="font-label text-label-md">
             Openings &amp; Graduation Year
           </span>
           <input
             type="text"
+            required
             value={openingsAndGradYear}
             onChange={(e) => setOpeningsAndGradYear(e.target.value)}
-            placeholder="e.g. 3 Openings · 2026 / 2027"
             className={inputClass}
+            placeholder="3 Openings · 2026 / 2027"
           />
         </label>
 
-        {/* Application Deadline */}
         <label className="flex flex-col gap-gutter-xs">
           <span className="font-label text-label-md">
             Application Deadline
@@ -397,9 +417,11 @@ export function EmployerPublishTab({
             onChange={(e) => setDeadline(e.target.value)}
             className={`${inputClass} tabular-nums`}
           />
+          <span className="text-xs text-light-muted dark:text-text-muted">
+            Select the final date candidates can apply.
+          </span>
         </label>
 
-        {/* Required Skills */}
         <div className="flex flex-col gap-gutter-xs md:col-span-2">
           <span className="font-label text-label-md">Required Skills</span>
           <SkillChipsInput
@@ -408,24 +430,24 @@ export function EmployerPublishTab({
           />
         </div>
 
-        {/* Description */}
         <label className="flex flex-col gap-gutter-xs md:col-span-2">
           <span className="font-label text-label-md">
             Description, Responsibilities &amp; Benefits
           </span>
           <textarea
-            rows={3}
+            rows={4}
+            required
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             className={inputClass}
+            placeholder="Describe the internship, responsibilities and benefits..."
           />
         </label>
 
-        {/* Actions */}
         <div className="md:col-span-2 flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-border dark:border-bento-border">
           <button
             type="button"
-            onClick={() => onSubmitListing(buildPayload(), 'Draft')}
+            onClick={handleSaveDraft}
             className="px-gutter-lg py-2.5 rounded-full bg-light-elevated dark:bg-bento-elevated border border-light-border dark:border-bento-border font-label text-label-md"
           >
             Save as Draft
@@ -442,6 +464,7 @@ export function EmployerPublishTab({
     </section>
   );
 }
+
 
 
 export function EmployerApplicantsTab({

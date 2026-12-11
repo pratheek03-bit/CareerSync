@@ -1,3 +1,5 @@
+
+import { courseService } from './courseService';
 import {
   candidateWeeklyActivity,
   initialCandidateActivityFeed,
@@ -8,11 +10,12 @@ import {
   initialCourses,
   initialInternships,
   initialResumeData,
-  initialRoadmapPhases,
 } from '../data/mockData';
+
 import {
   ActivityBarPoint,
   ActivityFeedItem,
+  ApplicationStatus,
   CandidateApplication,
   CandidateProfile,
   CandidateStats,
@@ -22,7 +25,9 @@ import {
   ResumeData,
   RoadmapPhase,
 } from '../types';
+
 import { apiRequest } from './apiClient';
+import { getSupabaseClient } from '../lib/supabase';
 
 export interface CandidateWorkspacePayload {
   profile: CandidateProfile;
@@ -37,63 +42,424 @@ export interface CandidateWorkspacePayload {
   resume: ResumeData;
 }
 
+type DbInternship = {
+  id: string;
+  title: string;
+  company_name: string;
+  branch: 'Software' | 'AI/ML' | 'Embedded' | 'Core';
+  stipend_amount: number | null;
+  stipend_currency: string;
+  stipend_period: string;
+  duration_months: number;
+  work_mode: 'Remote' | 'Hybrid' | 'On-site';
+  location: string;
+  deadline: string;
+  required_skills: string[];
+  description: string;
+  created_at: string;
+};
+
+type DbApplication = {
+  id: string;
+  internship_id: string;
+  status: string;
+  applied_at: string;
+  updated_at: string;
+  internships:
+    | {
+        title: string;
+        company_name: string;
+      }
+    | {
+        title: string;
+        company_name: string;
+      }[]
+    | null;
+};
+
+function calculateProfileCompletion(profile: {
+  fullName: string;
+  email: string;
+  college: string;
+  branch: string;
+  graduationYear: string;
+  linkedinUrl: string;
+  githubUrl: string;
+  skills: string[];
+}): number {
+  const fields = [
+    profile.fullName,
+    profile.email,
+    profile.college,
+    profile.branch,
+    profile.graduationYear,
+    profile.linkedinUrl,
+    profile.githubUrl,
+    profile.skills.length > 0 ? 'completed' : '',
+  ];
+
+  const completed = fields.filter(
+    (value) => value.trim().length > 0
+  ).length;
+
+  return Math.round((completed / fields.length) * 100);
+}
+
+function getInitials(fullName: string): string {
+  return fullName
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('');
+}
+
+function mapApplicationStatus(status: string): ApplicationStatus {
+  const statusMap: Record<string, ApplicationStatus> = {
+    new: 'Applied',
+    under_review: 'Under Review',
+    shortlisted: 'Shortlisted',
+    interview: 'Interview',
+    selected: 'Selected',
+    rejected: 'Rejected',
+  };
+
+  return statusMap[status] ?? 'Applied';
+}
+
+function formatDate(value: string): string {
+  return new Date(value).toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+}
+
+function mapInternship(
+  row: DbInternship,
+  applied: boolean
+): Internship {
+  const stipendValue = Number(row.stipend_amount ?? 0);
+
+  const stipend = stipendValue
+    ? `₹${stipendValue.toLocaleString('en-IN')} / ${row.stipend_period.replace('_', ' ')}`
+    : 'Unpaid';
+
+  return {
+    id: row.id,
+    title: row.title,
+    company: row.company_name,
+    location: row.location,
+    workMode: row.work_mode,
+    branch: row.branch,
+    stipend,
+    stipendValue,
+    duration: `${row.duration_months} months`,
+    deadline: formatDate(row.deadline),
+    matchPercent: 0,
+    skills: row.required_skills ?? [],
+    description: row.description,
+    applied,
+    postedTimestamp: new Date(row.created_at).getTime(),
+  };
+}
+
+function mapApplication(row: DbApplication): CandidateApplication {
+  const internship = Array.isArray(row.internships)
+    ? row.internships[0]
+    : row.internships;
+
+  return {
+    id: row.id,
+    company: internship?.company_name ?? 'Company',
+    internshipTitle: internship?.title ?? 'Internship',
+    appliedDate: formatDate(row.applied_at),
+    status: mapApplicationStatus(row.status),
+    lastUpdated: formatDate(row.updated_at),
+  };
+}
+
+function calculateApplicationStats(
+  applications: CandidateApplication[],
+  baseStats: CandidateStats
+): CandidateStats {
+  return {
+    ...baseStats,
+    totalApplications: applications.length,
+    underReview: applications.filter(
+      (item) => item.status === 'Under Review'
+    ).length,
+    shortlisted: applications.filter(
+      (item) => item.status === 'Shortlisted'
+    ).length,
+    selected: applications.filter(
+      (item) => item.status === 'Selected'
+    ).length,
+  };
+}
+
 export const candidateService = {
-  async getWorkspace(): Promise<CandidateWorkspacePayload> {
-    return apiRequest('/candidate/workspace', undefined, () => ({
+  
+async getWorkspace(): Promise<CandidateWorkspacePayload> {
+  const workspace = await apiRequest(
+    '/candidate/workspace',
+    undefined,
+    () => ({
       profile: { ...initialCandidateProfile },
       stats: { ...initialCandidateStats },
       weeklyActivity: [...candidateWeeklyActivity],
       activityFeed: [...initialCandidateActivityFeed],
       courses: [...initialCourses],
-      roadmapPhases: initialRoadmapPhases.map((p) => ({
-        ...p,
-        tasks: p.tasks.map((t) => ({ ...t })),
-      })),
+      roadmapPhases: [],
       internships: [...initialInternships],
       applications: [...initialCandidateApplications],
       certificates: [...initialCertificates],
       resume: { ...initialResumeData },
-    }));
+    })
+  );
+
+  const supabase = getSupabaseClient();
+
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
+
+  if (authError) {
+    throw new Error(`Unable to identify candidate: ${authError.message}`);
+  }
+
+  if (!user) {
+    throw new Error('You must be signed in to access your candidate profile.');
+  }
+
+  const [
+    { data: profileData, error: profileError },
+    { data: candidateData, error: candidateError },
+    { data: internshipRows, error: internshipError },
+    { data: applicationRows, error: applicationError },
+    courses,
+  ] = await Promise.all([
+    supabase
+      .from('profiles')
+      .select('id, email, full_name')
+      .eq('id', user.id)
+      .single(),
+
+    supabase
+      .from('candidate_profiles')
+      .select(
+        'college, branch, graduation_year, linkedin_url, github_url, skills'
+      )
+      .eq('profile_id', user.id)
+      .maybeSingle(),
+
+    supabase
+      .from('internships')
+      .select('*')
+      .eq('status', 'active')
+      .gte('deadline', new Date().toISOString().slice(0, 10))
+      .order('created_at', { ascending: false }),
+
+    supabase
+      .from('applications')
+      .select(
+        'id, internship_id, status, applied_at, updated_at, internships(title, company_name)'
+      )
+      .eq('candidate_id', user.id)
+      .order('applied_at', { ascending: false }),
+
+    courseService.getCourses(),
+  ]);
+
+  if (profileError) {
+    throw new Error(`Unable to load candidate account: ${profileError.message}`);
+  }
+
+  if (candidateError) {
+    throw new Error(`Unable to load candidate details: ${candidateError.message}`);
+  }
+
+  if (internshipError) {
+    throw new Error(`Unable to load internships: ${internshipError.message}`);
+  }
+
+  if (applicationError) {
+    throw new Error(`Unable to load applications: ${applicationError.message}`);
+  }
+
+  const applications = (
+    (applicationRows ?? []) as unknown as DbApplication[]
+  ).map(mapApplication);
+
+  const appliedInternshipIds = new Set(
+    (applicationRows ?? []).map((item) => item.internship_id)
+  );
+
+  const internships = (
+    (internshipRows ?? []) as DbInternship[]
+  ).map((item) =>
+    mapInternship(item, appliedInternshipIds.has(item.id))
+  );
+
+  const fullName =
+    profileData.full_name || workspace.profile.fullName;
+
+  const profile: CandidateProfile = {
+    ...workspace.profile,
+    id: user.id,
+    initials: getInitials(fullName),
+    fullName,
+    email: profileData.email || user.email || '',
+    college: candidateData?.college || '',
+    branch: candidateData?.branch || '',
+    graduationYear: candidateData?.graduation_year || '',
+    linkedinUrl: candidateData?.linkedin_url || '',
+    githubUrl: candidateData?.github_url || '',
+    skills: candidateData?.skills || [],
+  };
+
+  profile.profileCompletion = calculateProfileCompletion(profile);
+
+  return {
+    ...workspace,
+    profile,
+    internships,
+    applications,
+    courses,
+    roadmapPhases: [],
+    stats: calculateApplicationStats(
+      applications,
+      workspace.stats
+    ),
+  };
   },
 
-  async submitApplication(internship: Internship): Promise<CandidateApplication> {
-    return apiRequest(
-      `/candidate/applications/${internship.id}`,
-      { method: 'POST' },
-      () => ({
-        id: `app-${Date.now()}`,
-        company: internship.company,
-        internshipTitle: internship.title,
-        appliedDate: 'Dec 11, 2026',
-        status: 'Applied',
-        lastUpdated: 'Just now',
+  async submitApplication(
+    internship: Internship
+  ): Promise<CandidateApplication> {
+    const supabase = getSupabaseClient();
+
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+
+    if (authError || !user) {
+      throw new Error(
+        authError?.message || 'Please sign in before applying.'
+      );
+    }
+
+    const { data, error } = await supabase
+      .from('applications')
+      .insert({
+        internship_id: internship.id,
+        candidate_id: user.id,
       })
-    );
+      .select('id, internship_id, status, applied_at, updated_at')
+      .single();
+
+    if (error) {
+      if (error.code === '23505') {
+        throw new Error('You have already applied for this internship.');
+      }
+
+      throw new Error(`Application failed: ${error.message}`);
+    }
+
+    return {
+      id: data.id,
+      company: internship.company,
+      internshipTitle: internship.title,
+      appliedDate: formatDate(data.applied_at),
+      status: mapApplicationStatus(data.status),
+      lastUpdated: formatDate(data.updated_at),
+    };
   },
 
-  async uploadCertificate(title: string, issuer: string, platform: string): Promise<Certificate> {
+  async uploadCertificate(
+    title: string,
+    issuer: string,
+    platform: string
+  ): Promise<Certificate> {
     return apiRequest(
       '/candidate/certificates',
-      { method: 'POST', body: JSON.stringify({ title, issuer, platform }) },
+      {
+        method: 'POST',
+        body: JSON.stringify({ title, issuer, platform }),
+      },
       () => ({
         id: `cert-${Date.now()}`,
         issuer: issuer || 'Coursera',
         platform: platform || 'Online Registry',
         title: title || 'Distributed ML Systems Credential',
         credentialId: `CS-${Math.floor(10000 + Math.random() * 89999)}`,
-        dateLabel: 'Uploaded Dec 11, 2026',
+        dateLabel: `Uploaded ${new Date().toLocaleDateString('en-IN')}`,
         status: 'Review Required',
         verificationNote: 'Awaiting issuer check',
       })
     );
   },
 
-  async saveProfile(profile: CandidateProfile): Promise<CandidateProfile> {
-    return apiRequest(
-      '/candidate/profile',
-      { method: 'PUT', body: JSON.stringify(profile) },
-      () => ({ ...profile })
-    );
+  async saveProfile(
+    profile: CandidateProfile
+  ): Promise<CandidateProfile> {
+    const supabase = getSupabaseClient();
+
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+
+    if (authError || !user) {
+      throw new Error(
+        authError?.message || 'You must be signed in to update your profile.'
+      );
+    }
+
+    const { data: updatedProfile, error: profileError } = await supabase
+      .from('profiles')
+      .update({
+        full_name: profile.fullName.trim(),
+      })
+      .eq('id', user.id)
+      .eq('role', 'candidate')
+      .select('id, full_name, email')
+      .single();
+
+    if (profileError) {
+      throw new Error(`Unable to update account: ${profileError.message}`);
+    }
+
+    const { error: candidateError } = await supabase
+      .from('candidate_profiles')
+      .update({
+        college: profile.college.trim() || null,
+        linkedin_url: profile.linkedinUrl.trim() || null,
+        github_url: profile.githubUrl.trim() || null,
+      })
+      .eq('profile_id', user.id);
+
+    if (candidateError) {
+      throw new Error(
+        `Unable to update candidate details: ${candidateError.message}`
+      );
+    }
+
+    const savedProfile: CandidateProfile = {
+      ...profile,
+      id: updatedProfile.id,
+      fullName: updatedProfile.full_name || '',
+      email: updatedProfile.email || user.email || '',
+      initials: getInitials(updatedProfile.full_name || ''),
+    };
+
+    savedProfile.profileCompletion =
+      calculateProfileCompletion(savedProfile);
+
+    return savedProfile;
   },
 
   async saveResume(resume: ResumeData): Promise<ResumeData> {

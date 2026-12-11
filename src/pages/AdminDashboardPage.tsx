@@ -123,35 +123,58 @@ export function AdminDashboardPage() {
     showToast('Administrative decision logged');
   };
 
-  const handleVerificationDecision = (
-    id: string,
-    status: VerificationStatus,
-    actionName: string
-  ) => {
-    const target = workspace.verificationRequests.find((r) => r.id === id);
+  
+const handleVerificationDecision = async (
+  id: string,
+  status: VerificationStatus,
+  actionName: string
+) => {
+  const target = workspace.verificationRequests.find((request) => request.id === id);
+
+  if (!target) {
+    showToast('Employer verification record not found');
+    return;
+  }
+
+  try {
+    const updatedRequest = await adminService.updateEmployerVerification(id, status);
+
     setWorkspace((prev) =>
       prev
         ? {
             ...prev,
-            verificationRequests: prev.verificationRequests.map((r) =>
-              r.id === id ? { ...r, status } : r
+            verificationRequests: prev.verificationRequests.map((request) =>
+              request.id === id ? updatedRequest : request
             ),
-            stats:
-              status === 'Approved'
-                ? {
-                    ...prev.stats,
-                    verifiedEmployers: prev.stats.verifiedEmployers + 1,
-                    pendingVerifications: Math.max(0, prev.stats.pendingVerifications - 1),
-                  }
-                : prev.stats,
+            stats: {
+              ...prev.stats,
+              verifiedEmployers:
+                prev.stats.verifiedEmployers +
+                (status === 'Approved' && target.status !== 'Approved' ? 1 : 0) -
+                (target.status === 'Approved' && status !== 'Approved' ? 1 : 0),
+              pendingVerifications: Math.max(
+                0,
+                prev.stats.pendingVerifications +
+                  (target.status === 'Pending Review' ? -1 : 0) +
+                  (status === 'Pending Review' ? 1 : 0)
+              ),
+            },
           }
         : prev
     );
-    if (target) {
-      appendLog(actionName, target.companyName);
-    }
-    showToast('Administrative decision logged');
-  };
+
+    await appendLog(actionName, target.companyName);
+    showToast(`Employer verification updated: ${status}`);
+  } catch (error) {
+    console.error('Employer verification failed:', error);
+    showToast(
+      error instanceof Error
+        ? error.message
+        : 'Unable to update employer verification'
+    );
+  }
+};
+
 
   const handleModerationDecision = (id: string, status: 'Removed' | 'Approved') => {
     const target = workspace.moderationReports.find((m) => m.id === id);
