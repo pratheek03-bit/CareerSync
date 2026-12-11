@@ -1,12 +1,7 @@
-
 import { courseService } from './courseService';
 import {
-  candidateWeeklyActivity,
-  initialCandidateActivityFeed,
   initialCandidateApplications,
   initialCandidateProfile,
-  initialCandidateStats,
-  initialCertificates,
   initialCourses,
   initialInternships,
   initialResumeData,
@@ -75,6 +70,29 @@ type DbApplication = {
         company_name: string;
       }[]
     | null;
+};
+
+type DbCandidateCourse = {
+  id: string;
+  status: string;
+  progress_percent: number;
+  enrolled_at: string | null;
+  completed_at: string | null;
+  created_at: string;
+  updated_at: string;
+  courses:
+    | { title: string }
+    | { title: string }[]
+    | null;
+};
+
+type ActivityEvent = {
+  id: string;
+  title: string;
+  subtitle: string;
+  badgeText: string;
+  badgeTone: ActivityFeedItem['badgeTone'];
+  timestamp: string;
 };
 
 function calculateProfileCompletion(profile: {
@@ -180,12 +198,11 @@ function mapApplication(row: DbApplication): CandidateApplication {
   };
 }
 
-function calculateApplicationStats(
+function calculateCandidateStats(
   applications: CandidateApplication[],
-  baseStats: CandidateStats
+  candidateCourses: DbCandidateCourse[]
 ): CandidateStats {
   return {
-    ...baseStats,
     totalApplications: applications.length,
     underReview: applications.filter(
       (item) => item.status === 'Under Review'
@@ -196,7 +213,179 @@ function calculateApplicationStats(
     selected: applications.filter(
       (item) => item.status === 'Selected'
     ).length,
+    coursesDone: candidateCourses.filter(
+      (course) =>
+        course.status.toLowerCase() === 'completed' ||
+        course.completed_at !== null ||
+        course.progress_percent >= 100
+    ).length,
+    // Certificate records are not stored in the current Supabase schema.
+    verifiedCerts: 0,
   };
+}
+
+function getLocalDateKey(value: Date): string {
+  const year = value.getFullYear();
+  const month = String(value.getMonth() + 1).padStart(2, '0');
+  const day = String(value.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function formatActivityDate(value: string): string {
+  return new Date(value).toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+  });
+}
+
+function buildWeeklyActivity(
+  applications: DbApplication[],
+  candidateCourses: DbCandidateCourse[]
+): ActivityBarPoint[] {
+  const counts = new Map<string, number>();
+  const today = new Date();
+  const dates: Date[] = [];
+
+  for (let offset = 6; offset >= 0; offset -= 1) {
+    const date = new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      today.getDate() - offset
+    );
+    dates.push(date);
+    counts.set(getLocalDateKey(date), 0);
+  }
+
+  const recordActivity = (timestamp: string | null | undefined) => {
+    if (!timestamp) return;
+
+    const date = new Date(timestamp);
+    if (Number.isNaN(date.getTime())) return;
+
+    const key = getLocalDateKey(date);
+    if (counts.has(key)) {
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+  };
+
+  applications.forEach((application) => {
+    recordActivity(application.applied_at);
+
+    if (application.updated_at !== application.applied_at) {
+      recordActivity(application.updated_at);
+    }
+  });
+
+  candidateCourses.forEach((course) => {
+    recordActivity(course.enrolled_at);
+
+    const isCompleted =
+      course.status.toLowerCase() === 'completed' ||
+      course.progress_percent >= 100;
+
+    if (course.completed_at) {
+      recordActivity(course.completed_at);
+    } else if (isCompleted) {
+      recordActivity(course.updated_at);
+    }
+  });
+
+  const maxCount = Math.max(0, ...counts.values());
+
+  return dates.map((date) => {
+    const count = counts.get(getLocalDateKey(date)) ?? 0;
+
+    return {
+      day: date.toLocaleDateString('en-IN', { weekday: 'short' }),
+      percentage:
+        maxCount === 0 ? 0 : Math.round((count / maxCount) * 100),
+      ...(getLocalDateKey(date) === getLocalDateKey(today)
+        ? { highlight: 'primary' as const }
+        : {}),
+    };
+  });
+}
+
+function buildActivityFeed(
+  applications: DbApplication[],
+  candidateCourses: DbCandidateCourse[]
+): ActivityFeedItem[] {
+  const events: ActivityEvent[] = [];
+
+  applications.forEach((application) => {
+    const internship = Array.isArray(application.internships)
+      ? application.internships[0]
+      : application.internships;
+    const role = internship?.title ?? 'Internship';
+    const company = internship?.company_name ?? 'Company';
+    const status = mapApplicationStatus(application.status);
+
+    const statusChanged =
+      new Date(application.updated_at).getTime() >
+      new Date(application.applied_at).getTime();
+
+    events.push({
+      id: `application-${application.id}`,
+      title: statusChanged
+        ? 'Application status updated'
+        : 'Internship application submitted',
+      subtitle: `${role} at ${company} · ${formatActivityDate(
+        statusChanged ? application.updated_at : application.applied_at
+      )}`,
+      badgeText: status,
+      badgeTone:
+        status === 'Selected' || status === 'Shortlisted'
+          ? 'success'
+          : status === 'Under Review' || status === 'Interview'
+            ? 'violet'
+            : 'neutral',
+      timestamp: statusChanged
+        ? application.updated_at
+        : application.applied_at,
+    });
+  });
+
+  candidateCourses.forEach((course) => {
+    const courseRelation = Array.isArray(course.courses)
+      ? course.courses[0]
+      : course.courses;
+    const courseTitle = courseRelation?.title ?? 'Course';
+    const isCompleted =
+      course.status.toLowerCase() === 'completed' ||
+      course.completed_at !== null ||
+      course.progress_percent >= 100;
+
+    if (course.completed_at || isCompleted) {
+      const timestamp = course.completed_at ?? course.updated_at;
+
+      events.push({
+        id: `course-completed-${course.id}`,
+        title: 'Course completed',
+        subtitle: `${courseTitle} · ${formatActivityDate(timestamp)}`,
+        badgeText: 'Completed',
+        badgeTone: 'success',
+        timestamp,
+      });
+    } else if (course.enrolled_at) {
+      events.push({
+        id: `course-enrolled-${course.id}`,
+        title: 'Course enrolled',
+        subtitle: `${courseTitle} · ${formatActivityDate(course.enrolled_at)}`,
+        badgeText: 'Enrolled',
+        badgeTone: 'violet',
+        timestamp: course.enrolled_at,
+      });
+    }
+  });
+
+  return events
+    .sort(
+      (first, second) =>
+        new Date(second.timestamp).getTime() -
+        new Date(first.timestamp).getTime()
+    )
+    .slice(0, 8)
+    .map(({ timestamp: _timestamp, ...item }) => item);
 }
 
 export const candidateService = {
@@ -207,14 +396,21 @@ async getWorkspace(): Promise<CandidateWorkspacePayload> {
     undefined,
     () => ({
       profile: { ...initialCandidateProfile },
-      stats: { ...initialCandidateStats },
-      weeklyActivity: [...candidateWeeklyActivity],
-      activityFeed: [...initialCandidateActivityFeed],
+      stats: {
+        totalApplications: 0,
+        underReview: 0,
+        shortlisted: 0,
+        selected: 0,
+        coursesDone: 0,
+        verifiedCerts: 0,
+      },
+      weeklyActivity: [],
+      activityFeed: [],
       courses: [...initialCourses],
       roadmapPhases: [],
       internships: [...initialInternships],
       applications: [...initialCandidateApplications],
-      certificates: [...initialCertificates],
+      certificates: [],
       resume: { ...initialResumeData },
     })
   );
@@ -239,6 +435,7 @@ async getWorkspace(): Promise<CandidateWorkspacePayload> {
     { data: candidateData, error: candidateError },
     { data: internshipRows, error: internshipError },
     { data: applicationRows, error: applicationError },
+    { data: candidateCourseRows, error: candidateCourseError },
     courses,
   ] = await Promise.all([
     supabase
@@ -270,6 +467,13 @@ async getWorkspace(): Promise<CandidateWorkspacePayload> {
       .eq('candidate_id', user.id)
       .order('applied_at', { ascending: false }),
 
+    supabase
+      .from('candidate_courses')
+      .select(
+        'id, status, progress_percent, enrolled_at, completed_at, created_at, updated_at, courses(title)'
+      )
+      .eq('candidate_id', user.id),
+
     courseService.getCourses(),
   ]);
 
@@ -289,9 +493,16 @@ async getWorkspace(): Promise<CandidateWorkspacePayload> {
     throw new Error(`Unable to load applications: ${applicationError.message}`);
   }
 
-  const applications = (
-    (applicationRows ?? []) as unknown as DbApplication[]
-  ).map(mapApplication);
+  if (candidateCourseError) {
+    throw new Error(
+      `Unable to load course progress: ${candidateCourseError.message}`
+    );
+  }
+
+  const dbApplications = (applicationRows ?? []) as unknown as DbApplication[];
+  const dbCandidateCourses = (candidateCourseRows ?? []) as unknown as DbCandidateCourse[];
+
+  const applications = dbApplications.map(mapApplication);
 
   const appliedInternshipIds = new Set(
     (applicationRows ?? []).map((item) => item.internship_id)
@@ -329,9 +540,17 @@ async getWorkspace(): Promise<CandidateWorkspacePayload> {
     applications,
     courses,
     roadmapPhases: [],
-    stats: calculateApplicationStats(
+    weeklyActivity: buildWeeklyActivity(
+      dbApplications,
+      dbCandidateCourses
+    ),
+    activityFeed: buildActivityFeed(
+      dbApplications,
+      dbCandidateCourses
+    ),
+    stats: calculateCandidateStats(
       applications,
-      workspace.stats
+      dbCandidateCourses
     ),
   };
   },
