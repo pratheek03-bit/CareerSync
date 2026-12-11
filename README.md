@@ -7,7 +7,7 @@ CareerSync
 
 1. [Overview](#overview)
 2. [Features](#features)
-3. [How It Works (Flow)](#how-it-works-flow)
+3. [How It Works (Flow)](#how-it-works-flow
 4. [Tech Stack](#tech-stack)
 5. [Architecture](#architecture)
 6. [Project Structure](#project-structure)
